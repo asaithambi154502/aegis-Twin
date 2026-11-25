@@ -1,0 +1,1 @@
+ALTER TABLE `simulations` ADD `applied` enum('yes','no') DEFAULT 'no' NOT NULL;

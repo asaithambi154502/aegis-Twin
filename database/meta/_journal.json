@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1786281950433,
+      "tag": "0000_grey_namora",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1786282163499,
+      "tag": "0001_daily_falcon",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786283795239,
+      "tag": "0002_perfect_boom_boom",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1787385221952,
+      "tag": "0003_abnormal_thundra",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1787460164971,
+      "tag": "0004_lazy_mercury",
+      "breakpoints": true
+    }
+  ]
+}

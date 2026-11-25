@@ -1,0 +1,11 @@
+# 02. Introduction
+
+Modern critical care units, high-dependency wards, and emergency departments are among the most data-dense environments in healthcare. Modern bedside patient monitors generate continuous high-frequency streams of physiological signals, including multi-lead electrocardiograms (ECG), photoplethysmograms (PPG), continuous pulse oximetry ($\text{SpO}_2$), non-invasive and invasive arterial blood pressure, capnography, and core temperature. 
+
+Despite this abundance of instrumentation, clinical decision-making remains primarily reactive. Clinicians are forced to synthesize disjointed numerical streams, intermittent laboratory results, and unstructured electronic health records (EHR) under acute time pressure. Furthermore, intensive care environments suffer from an epidemic of alert fatigue, with studies demonstrating that between $85\%$ and $99\%$ of bedside threshold alarms are clinically non-actionable or false positives. This leads to sensory overload, clinician burnout, and delayed responses to true life-threatening deterioration.
+
+Most critically, conventional monitoring architectures lack predictive and prospective simulation capabilities. When a patient presents with progressive hemodynamic instability (e.g. stage 2 systolic hypertension, hypoxemic respiratory distress, or severe metabolic dysregulation), clinicians must select therapeutic interventions based on population-level clinical guidelines, without the ability to simulate how that specific patient's underlying physiological state will respond.
+
+To bridge this technological and clinical divide, the concept of the **Biomedical Digital Twin (BDT)** has emerged. A digital twin is an active, synchronized computational counterpart of an individual patient that dynamically mirrors physiological state, predicts imminent risk of decompensation, and allows prospective in-silico testing of therapeutic interventions.
+
+This research presents **AEGIS**, an integrated, enterprise-grade biomedical digital twin framework designed to resolve the limitations of existing bedside monitors. AEGIS couples real-time multi-mode telemetry ingestion, calibrated machine learning risk models, an 8-organ physiological stress matrix, a WebGL-based 3D anatomical twin, and an in-silico pharmacology engine into a unified clinical platform.

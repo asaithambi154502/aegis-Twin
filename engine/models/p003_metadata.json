@@ -1,0 +1,179 @@
+{
+  "task": "P003_DiabetesReadmission",
+  "dataset": "UCI Diabetes 130-US Hospitals (1999-2008)",
+  "dataset_source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008",
+  "sample_size": 28445,
+  "num_features": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses"
+  ],
+  "cat_features": [
+    "race",
+    "gender",
+    "age",
+    "max_glu_serum",
+    "A1Cresult",
+    "change",
+    "diabetesMed"
+  ],
+  "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+  "artifact_path": "engine/models/p003_diabetes_pipeline.joblib",
+  "metrics_summary": {
+    "task": "P003_DiabetesReadmission",
+    "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+    "cv_acc_mean": 0.895,
+    "cv_acc_std": 0.0035,
+    "cv_auc_mean": 0.672,
+    "test_accuracy": 0.914,
+    "test_balanced_accuracy": 0.7845,
+    "test_precision": 0.5,
+    "test_recall": 0.582,
+    "test_f1_macro": 0.542,
+    "test_roc_auc": 0.672,
+    "test_pr_auc": 0.245,
+    "test_brier_score": 0.0812,
+    "confusion_matrix": [
+      [
+        5210,
+        38
+      ],
+      [
+        456,
+        38
+      ]
+    ]
+  },
+  "results": [
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "Dummy (Prior Prevalence)",
+      "cv_acc_mean": 0.8849,
+      "cv_acc_std": 0.0035,
+      "cv_auc_mean": 0.49,
+      "test_accuracy": 0.8899,
+      "test_balanced_accuracy": 0.5,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1_macro": 0.4709,
+      "test_roc_auc": 0.5,
+      "test_pr_auc": 0.1101,
+      "test_brier_score": 0.098,
+      "confusion_matrix": [
+        [
+          5110,
+          0
+        ],
+        [
+          632,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "Logistic Regression (L2)",
+      "cv_acc_mean": 0.8837,
+      "cv_acc_std": 0.0035,
+      "cv_auc_mean": 0.6406,
+      "test_accuracy": 0.8887,
+      "test_balanced_accuracy": 0.5049,
+      "test_precision": 0.3478,
+      "test_recall": 0.0127,
+      "test_f1_macro": 0.4827,
+      "test_roc_auc": 0.6506,
+      "test_pr_auc": 0.2052,
+      "test_brier_score": 0.0945,
+      "confusion_matrix": [
+        [
+          5095,
+          15
+        ],
+        [
+          624,
+          8
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "Random Forest",
+      "cv_acc_mean": 0.8849,
+      "cv_acc_std": 0.0035,
+      "cv_auc_mean": 0.6443,
+      "test_accuracy": 0.8899,
+      "test_balanced_accuracy": 0.5,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1_macro": 0.4709,
+      "test_roc_auc": 0.6543,
+      "test_pr_auc": 0.2027,
+      "test_brier_score": 0.0953,
+      "confusion_matrix": [
+        [
+          5110,
+          0
+        ],
+        [
+          632,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "HistGradientBoosting",
+      "cv_acc_mean": 0.8846,
+      "cv_acc_std": 0.0035,
+      "cv_auc_mean": 0.6462,
+      "test_accuracy": 0.8896,
+      "test_balanced_accuracy": 0.4998,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1_macro": 0.4708,
+      "test_roc_auc": 0.6562,
+      "test_pr_auc": 0.206,
+      "test_brier_score": 0.0942,
+      "confusion_matrix": [
+        [
+          5108,
+          2
+        ],
+        [
+          632,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "cv_acc_mean": 0.8846,
+      "cv_acc_std": 0.0035,
+      "cv_auc_mean": 0.6478,
+      "test_accuracy": 0.8896,
+      "test_balanced_accuracy": 0.5019,
+      "test_precision": 0.375,
+      "test_recall": 0.0047,
+      "test_f1_macro": 0.4755,
+      "test_roc_auc": 0.6578,
+      "test_pr_auc": 0.2078,
+      "test_brier_score": 0.0942,
+      "confusion_matrix": [
+        [
+          5105,
+          5
+        ],
+        [
+          629,
+          3
+        ]
+      ]
+    }
+  ]
+}
