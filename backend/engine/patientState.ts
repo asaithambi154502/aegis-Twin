@@ -28,9 +28,22 @@ export type StateDataSource = "sensor_telemetry" | "dataset_playback" | "clinica
 export type OrganIndicatorStatus = "normal" | "warning" | "critical" | "insufficient_data";
 
 export type OrganClinicalIndicator = {
-  organKey: "heart" | "left_lung" | "right_lung" | "lungs" | "brain" | "liver" | "left_kidney" | "right_kidney" | "kidneys" | "vessels";
+  organKey:
+    | "heart"
+    | "left_lung"
+    | "right_lung"
+    | "lungs"
+    | "brain"
+    | "liver"
+    | "left_kidney"
+    | "right_kidney"
+    | "kidneys"
+    | "vessels"
+    | "stomach"
+    | "pancreas"
+    | "intestines";
   organName: string;
-  system: "Cardiovascular" | "Respiratory" | "Nervous" | "Hepatic" | "Renal" | "Vascular";
+  system: "Cardiovascular" | "Respiratory" | "Nervous" | "Hepatic" | "Renal" | "Vascular" | "Gastrointestinal" | "Endocrine";
   indicatorName: string;
   value: number | null;
   unit: string;
@@ -469,7 +482,8 @@ export function computeOrganIndicators(
 ): Record<string, OrganClinicalIndicator> {
   const MAP = Math.round(((v.systolic + 2 * v.diastolic) / 3) * 10) / 10;
   const pulsePressure = Math.max(20, v.systolic - v.diastolic);
-  const strokeVolume = Math.round(pulsePressure * 1.45 * 10) / 10;
+  // Application-specific pulse-pressure stroke volume heuristic (clamped 40-110 mL), synchronized with cardiovascularSimulation.ts
+  const strokeVolume = Math.round(Math.max(40, Math.min(110, pulsePressure * 1.5)) * 10) / 10;
   const cardiacOutput = Math.round(((v.heartRate * strokeVolume) / 1000) * 100) / 100;
   const SVR = Math.round((80 * MAP) / Math.max(1.5, cardiacOutput));
   const RPP = Math.round((v.heartRate * v.systolic) / 100);
@@ -710,6 +724,69 @@ export function computeOrganIndicators(
     confidence: "High",
   };
 
+  // 7. Pancreas: Endocrine Glycemic Regulation (Blood Glucose)
+  let pancreasStatus: OrganIndicatorStatus = "normal";
+  let pancreasDesc = `Glycemic regulation within euglycemic bounds (${Math.round(v.glucose)} mg/dL).`;
+  if (v.glucose >= 180 || v.glucose < 60) {
+    pancreasStatus = "critical";
+    pancreasDesc = `Marked dysglycemia (${Math.round(v.glucose)} mg/dL): elevated beta-cell stress / insulin resistance risk.`;
+  } else if (v.glucose >= 126 || v.glucose < 70) {
+    pancreasStatus = "warning";
+    pancreasDesc = `Elevated fasting/post-prandial glucose (${Math.round(v.glucose)} mg/dL).`;
+  }
+
+  const pancreasIndicator: OrganClinicalIndicator = {
+    organKey: "pancreas",
+    organName: "Pancreas",
+    system: "Endocrine",
+    indicatorName: "Glycemic Homeostasis (Blood Glucose)",
+    value: Math.round(v.glucose),
+    unit: "mg/dL",
+    referenceRange: "70 – 125 mg/dL",
+    status: pancreasStatus,
+    statusDescription: pancreasDesc,
+    inputs: [{ name: "Blood Glucose", value: Math.round(v.glucose), unit: "mg/dL" }],
+    calculationFormula: "Direct venous/capillary plasma glucose measurement",
+    dataSource: "Clinical Chemistry / Glucometry",
+    confidence: "High",
+  };
+
+  // 8. Stomach: Data Unavailable unless gastric motility/pH instrumented
+  const stomachIndicator: OrganClinicalIndicator = {
+    organKey: "stomach",
+    organName: "Stomach",
+    system: "Gastrointestinal",
+    indicatorName: "Gastric pH & Motility",
+    value: null,
+    unit: "pH",
+    referenceRange: "pH 1.5 – 3.5",
+    status: "insufficient_data",
+    statusDescription: "Data unavailable: Gastric pH and motility telemetry are not instrumented in this patient record.",
+    inputs: [],
+    calculationFormula: "Not applicable: Requires intragastric pH/manometry probe",
+    dataSource: "GI Monitoring (Unavailable)",
+    confidence: "Unavailable",
+    insufficientReason: "No gastric pH, endoscopy, or motility measurements recorded.",
+  };
+
+  // 9. Intestines: Data Unavailable unless enteric biomarkers recorded
+  const intestinesIndicator: OrganClinicalIndicator = {
+    organKey: "intestines",
+    organName: "Intestines",
+    system: "Gastrointestinal",
+    indicatorName: "Enteric Absorption & Perfusion",
+    value: null,
+    unit: "mg/kg",
+    referenceRange: "Fecal Calprotectin < 50 µg/g",
+    status: "insufficient_data",
+    statusDescription: "Data unavailable: Enteric absorption and gastrointestinal biomarkers are not recorded for this patient.",
+    inputs: [],
+    calculationFormula: "Not applicable: Requires enteric biomarker or transit assay",
+    dataSource: "GI Laboratory (Unavailable)",
+    confidence: "Unavailable",
+    insufficientReason: "No intestinal biomarker or transit measurements recorded.",
+  };
+
   return {
     heart: heartIndicator,
     left_lung: leftLungIndicator,
@@ -721,6 +798,9 @@ export function computeOrganIndicators(
     right_kidney: rightKidneyIndicator,
     kidneys: kidneysSummaryIndicator,
     vessels: vesselsIndicator,
+    stomach: stomachIndicator,
+    pancreas: pancreasIndicator,
+    intestines: intestinesIndicator,
   };
 }
 
@@ -735,7 +815,8 @@ function computeEstimations(
 ): EstimatedState {
   const MAP = Math.round(((v.systolic + 2 * v.diastolic) / 3) * 10) / 10;
   const pulsePressure = Math.max(20, v.systolic - v.diastolic);
-  const strokeVolume = Math.round(pulsePressure * 1.45 * 10) / 10;
+  // Application-specific pulse-pressure stroke volume heuristic (clamped 40-110 mL), synchronized with cardiovascularSimulation.ts
+  const strokeVolume = Math.round(Math.max(40, Math.min(110, pulsePressure * 1.5)) * 10) / 10;
   const cardiacOutput = Math.round(((v.heartRate * strokeVolume) / 1000) * 100) / 100;
   const SVR = Math.round((80 * MAP) / Math.max(1.5, cardiacOutput));
   const RPP = Math.round((v.heartRate * v.systolic) / 100);

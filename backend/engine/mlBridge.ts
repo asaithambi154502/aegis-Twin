@@ -49,6 +49,22 @@ export async function runMLInference(
 
     let stdout = "";
     let stderr = "";
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      child.kill();
+      resolve({
+        status: "error",
+        task,
+        model_version: "Fallback",
+        prediction: 0,
+        risk_level: "Low",
+        score: 0,
+        error: "Python ML inference timed out after 15000ms",
+      });
+    }, 15000);
 
     child.stdout.on("data", (data) => {
       stdout += data.toString();
@@ -59,6 +75,9 @@ export async function runMLInference(
     });
 
     child.on("close", (code) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       if (code !== 0) {
         console.error(`[ML Bridge] Python process exited with code ${code}: ${stderr}`);
         resolve({
