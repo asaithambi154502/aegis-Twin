@@ -1,0 +1,678 @@
+Duration: 2m13s
+Command exited with code 0.
+
+Command output:
+
+> aegis-digital-twin@1.0.0 validate:all C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> pnpm run check && pnpm run test:coverage && pnpm run test:python && pnpm run build && pnpm run test:e2e
+
+
+> aegis-digital-twin@1.0.0 check C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> tsc --noEmit
+
+
+> aegis-digital-twin@1.0.0 test:coverage C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> vitest run --coverage
+
+
+ RUN  v2.1.9 C:/Users/msasa/OneDrive/Desktop/aegis-digital-twin (2)
+      Coverage enabled with v8
+
+ ✓ backend/engine.test.ts (19 tests) 41ms
+ ✓ backend/ui-flow.contract.test.ts (5 tests) 21ms
+ ✓ backend/routers.drugs.test.ts (4 tests) 87ms
+ ✓ backend/auth-settings-localization.contract.test.ts (9 tests) 47ms
+ ✓ backend/effect.test.ts (6 tests) 35ms
+ ✓ backend/live-vitals.test.ts (15 tests) 92ms
+ ✓ backend/anatomy-system.test.ts (4 tests) 37ms
+ ✓ backend/clinical-report.test.ts (2 tests) 13ms
+stdout | backend/cross-engine-contract.test.ts
+[OAuth] Initialized with baseURL: 
+
+stderr | backend/cross-engine-contract.test.ts
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+
+stderr | backend/cross-engine-contract.test.ts > AEGIS Cross-Engine REST API & Contract Validation (React / Unity 6 / Unreal Engine 5) > enforces authentication on all patient and simulation endpoints
+[Auth] Missing session cookie
+
+stderr | backend/cross-engine-contract.test.ts > AEGIS Cross-Engine REST API & Contract Validation (React / Unity 6 / Unreal Engine 5) > enforces authentication on all patient and simulation endpoints
+[Auth] Missing session cookie
+
+ ✓ backend/cross-engine-contract.test.ts (4 tests) 423ms
+ ✓ backend/digital-twin.test.ts (16 tests) 62ms
+ ✓ backend/patient-state.test.ts (4 tests) 162ms
+ ✓ backend/agent-tools.test.ts (5 tests) 37ms
+ ✓ backend/clinical-flow.test.ts (1 test) 9ms
+ ✓ backend/auth.logout.test.ts (1 test) 19ms
+ ✓ backend/enterprise-transformation.test.ts (20 tests) 8587ms
+   ✓ AEGIS Biomedical Digital Twin: 20-Point Enterprise Transformation Verification Suite > Criterion 19: Machine learning bridge executes trained multi-model inferences 8541ms
+ ✓ backend/audit-validation.test.ts (5 tests) 12059ms
+   ✓ AEGIS Post-Audit Validation & Numerical Stability Suite > runs P004 vital-signs-only inference and enforces strict missing-feature validation 11996ms
+ ✓ backend/ml-bridge.test.ts (3 tests) 15349ms
+   ✓ ML Inference Bridge > runs P001 cardiovascular inference through real trained artifact 6530ms
+   ✓ ML Inference Bridge > runs P002 respiratory severity inference through real trained artifact 4730ms
+   ✓ ML Inference Bridge > runs P003 diabetes readmission inference through real trained artifact 4085ms
+
+ Test Files  17 passed (17)
+      Tests  123 passed (123)
+   Start at  11:39:57
+   Duration  27.08s (transform 3.33s, setup 0ms, collect 36.22s, tests 37.08s, environment 16ms, prepare 10.59s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   13.09 |    58.65 |   33.71 |   13.09 |                   
+ ...gital-twin (2) |       0 |        0 |       0 |       0 |                   
+  ...zle.config.ts |       0 |        0 |       0 |       0 | 1-15              
+  ...ght.config.ts |       0 |        0 |       0 |       0 | 1-27              
+  seed.mjs         |       0 |        0 |       0 |       0 | 1-109             
+  smoke-apply.mjs  |       0 |        0 |       0 |       0 | 1-35              
+ ...in (2)/backend |    56.8 |    45.26 |   55.81 |    56.8 |                   
+  db.ts            |   50.48 |    44.56 |   52.94 |   50.48 | ...1186,1201-1218 
+  restApi.ts       |   79.11 |    48.75 |     100 |   79.11 | ...65-466,484-485 
+  routers.ts       |   70.32 |     37.5 |       0 |   70.32 | ...99-400,407-415 
+  storage.ts       |       0 |        0 |       0 |       0 | 1-97              
+  twinSync.ts      |       0 |        0 |       0 |       0 | 1-45              
+ .../backend/_core |    5.74 |    28.57 |   21.62 |    5.74 |                   
+  context.ts       |       0 |        0 |       0 |       0 | 1-44              
+  cookies.ts       |    62.5 |       50 |   66.66 |    62.5 | 5-9,14-19         
+  dataApi.ts       |       0 |        0 |       0 |       0 | 1-64              
+  env.ts           |     100 |      100 |     100 |     100 |                   
+  heartbeat.ts     |       0 |        0 |       0 |       0 | 1-213             
+  ...Generation.ts |       0 |        0 |       0 |       0 | 1-160             
+  index.ts         |       0 |        0 |       0 |       0 | 1-77              
+  llm.ts           |       0 |        0 |       0 |       0 | 1-454             
+  map.ts           |       0 |        0 |       0 |       0 | 1-315             
+  notification.ts  |    8.04 |      100 |       0 |    8.04 | 14,17-24,27-114   
+  oauth.ts         |       0 |        0 |       0 |       0 | 1-65              
+  sdk.ts           |   24.71 |    46.15 |   33.33 |   24.71 | ...79-319,331-348 
+  storageProxy.ts  |       0 |        0 |       0 |       0 | 1-48              
+  systemRouter.ts  |      80 |      100 |     100 |      80 | 13,24-27          
+  trpc.ts          |   36.36 |      100 |     100 |   36.36 | 14-26,32-43       
+  vite.ts          |       0 |        0 |       0 |       0 | 1-67              
+  ...nscription.ts |       0 |        0 |       0 |       0 | 1-284             
+ ...nd/_core/types |       0 |        0 |       0 |       0 |                   
+  manusTypes.ts    |       0 |        0 |       0 |       0 | 1-71              
+ ...backend/engine |   77.92 |    72.18 |   71.17 |   77.92 |                   
+  agentTools.ts    |   64.72 |    18.18 |     100 |   64.72 | ...98,228-241,314 
+  ...Simulation.ts |    94.2 |       75 |     100 |    94.2 | ...85-188,350-351 
+  damage.ts        |    92.3 |    66.66 |     100 |    92.3 | 38-39,50          
+  dataModes.ts     |   82.66 |    76.23 |   94.44 |   82.66 | ...76-477,573-602 
+  dataset.ts       |    4.08 |      100 |       0 |    4.08 | 20-72             
+  drugs.ts         |   86.65 |    81.32 |   66.66 |   86.65 | ...60-466,468-474 
+  effect.ts        |    96.1 |    74.41 |     100 |    96.1 | 42-43,99          
+  ml.ts            |   24.64 |       40 |   28.57 |   24.64 | ...61-182,185-186 
+  mlBridge.ts      |   58.69 |    73.33 |     100 |   58.69 | ...97-108,114-124 
+  patientState.ts  |   83.67 |    64.81 |      80 |   83.67 | ...52-961,963-973 
+  risk.ts          |     100 |    95.74 |     100 |     100 | 94,151            
+  sync.ts          |   66.12 |       50 |   43.47 |   66.12 | ...60-293,296-297 
+  vitals.ts        |   96.49 |      100 |   85.71 |   96.49 | 60-61             
+ ...n (2)/database |   99.24 |        0 |       0 |   99.24 |                   
+  relations.ts     |       0 |        0 |       0 |       0 | 1                 
+  schema.ts        |     100 |      100 |     100 |     100 |                   
+ ...win (2)/engine |       0 |        0 |       0 |       0 |                   
+  agentTools.ts    |       0 |        0 |       0 |       0 | 1-316             
+  ...Simulation.ts |       0 |        0 |       0 |       0 | 1-367             
+  damage.ts        |       0 |        0 |       0 |       0 | 1-67              
+  dataModes.ts     |       0 |        0 |       0 |       0 | 1-624             
+  dataset.ts       |       0 |        0 |       0 |       0 | 1-72              
+  drugs.ts         |       0 |        0 |       0 |       0 | 1-558             
+  effect.ts        |       0 |        0 |       0 |       0 | 1-116             
+  ml.ts            |       0 |        0 |       0 |       0 | 1-186             
+  mlBridge.ts      |       0 |        0 |       0 |       0 | 1-137             
+  patientState.ts  |       0 |        0 |       0 |       0 | 1-981             
+  risk.ts          |       0 |        0 |       0 |       0 | 1-192             
+  sync.ts          |       0 |        0 |       0 |       0 | 1-310             
+  vitals.ts        |       0 |        0 |       0 |       0 | 1-96              
+ ...blic/__manus__ |       0 |        0 |       0 |       0 |                   
+  ...-collector.js |       0 |        0 |       0 |       0 | 1-821             
+ ...)/frontend/src |       0 |        0 |       0 |       0 |                   
+  App.tsx          |       0 |        0 |       0 |       0 | 1-115             
+  const.ts         |       0 |        0 |       0 |       0 | 1-43              
+  main.tsx         |       0 |        0 |       0 |       0 | 1-81              
+ ...rc/_core/hooks |       0 |        0 |       0 |       0 |                   
+  useAuth.ts       |       0 |        0 |       0 |       0 | 1-98              
+ ...src/components |       0 |        0 |       0 |       0 |                   
+  AIChatBox.tsx    |       0 |        0 |       0 |       0 | 1-335             
+  ...ardLayout.tsx |       0 |        0 |       0 |       0 | 1-347             
+  ...tSkeleton.tsx |       0 |        0 |       0 |       0 | 1-46              
+  ...rBoundary.tsx |       0 |        0 |       0 |       0 | 1-62              
+  ManusDialog.tsx  |       0 |        0 |       0 |       0 | 1-89              
+  Map.tsx          |       0 |        0 |       0 |       0 | 1-155             
+ ...mponents/aegis |    5.51 |    46.15 |    2.38 |    5.51 |                   
+  ...ltfLoader.tsx |    2.77 |      100 |       0 |    2.77 | ...48-281,284-340 
+  CyanWaveform.tsx |       0 |        0 |       0 |       0 | 1-194             
+  ...inMaterial.ts |      20 |      100 |       0 |      20 | 46-61             
+  ...gsPopover.tsx |       0 |        0 |       0 |       0 | 1-34              
+  ...Patient3D.tsx |    2.99 |       60 |     3.7 |    2.99 | ...2061,2067-2145 
+  ...iagnostics.ts |    1.35 |      100 |       0 |    1.35 | ...3,36-45,48-269 
+  organMeshMap.ts  |   90.36 |      100 |       0 |   90.36 | 94-101            
+  primitives.tsx   |       0 |        0 |       0 |       0 | 1-107             
+ .../components/ui |       0 |        0 |       0 |       0 |                   
+  accordion.tsx    |       0 |        0 |       0 |       0 | 1-64              
+  alert-dialog.tsx |       0 |        0 |       0 |       0 | 1-155             
+  alert.tsx        |       0 |        0 |       0 |       0 | 1-66              
+  aspect-ratio.tsx |       0 |        0 |       0 |       0 | 1-9               
+  avatar.tsx       |       0 |        0 |       0 |       0 | 1-51              
+  badge.tsx        |       0 |        0 |       0 |       0 | 1-46              
+  breadcrumb.tsx   |       0 |        0 |       0 |       0 | 1-109             
+  button-group.tsx |       0 |        0 |       0 |       0 | 1-83              
+  button.tsx       |       0 |        0 |       0 |       0 | 1-60              
+  calendar.tsx     |       0 |        0 |       0 |       0 | 1-211             
+  card.tsx         |       0 |        0 |       0 |       0 | 1-92              
+  carousel.tsx     |       0 |        0 |       0 |       0 | 1-239             
+  chart.tsx        |       0 |        0 |       0 |       0 | 1-355             
+  checkbox.tsx     |       0 |        0 |       0 |       0 | 1-30              
+  collapsible.tsx  |       0 |        0 |       0 |       0 | 1-31              
+  command.tsx      |       0 |        0 |       0 |       0 | 1-184             
+  context-menu.tsx |       0 |        0 |       0 |       0 | 1-250             
+  dialog.tsx       |       0 |        0 |       0 |       0 | 1-208             
+  drawer.tsx       |       0 |        0 |       0 |       0 | 1-133             
+  ...down-menu.tsx |       0 |        0 |       0 |       0 | 1-255             
+  empty.tsx        |       0 |        0 |       0 |       0 | 1-104             
+  field.tsx        |       0 |        0 |       0 |       0 | 1-242             
+  form.tsx         |       0 |        0 |       0 |       0 | 1-168             
+  hover-card.tsx   |       0 |        0 |       0 |       0 | 1-42              
+  input-group.tsx  |       0 |        0 |       0 |       0 | 1-168             
+  input-otp.tsx    |       0 |        0 |       0 |       0 | 1-75              
+  input.tsx        |       0 |        0 |       0 |       0 | 1-70              
+  item.tsx         |       0 |        0 |       0 |       0 | 1-193             
+  kbd.tsx          |       0 |        0 |       0 |       0 | 1-28              
+  label.tsx        |       0 |        0 |       0 |       0 | 1-22              
+  menubar.tsx      |       0 |        0 |       0 |       0 | 1-274             
+  ...tion-menu.tsx |       0 |        0 |       0 |       0 | 1-168             
+  pagination.tsx   |       0 |        0 |       0 |       0 | 1-127             
+  popover.tsx      |       0 |        0 |       0 |       0 | 1-46              
+  progress.tsx     |       0 |        0 |       0 |       0 | 1-29              
+  radio-group.tsx  |       0 |        0 |       0 |       0 | 1-43              
+  resizable.tsx    |       0 |        0 |       0 |       0 | 1-54              
+  scroll-area.tsx  |       0 |        0 |       0 |       0 | 1-56              
+  select.tsx       |       0 |        0 |       0 |       0 | 1-185             
+  separator.tsx    |       0 |        0 |       0 |       0 | 1-26              
+  sheet.tsx        |       0 |        0 |       0 |       0 | 1-139             
+  sidebar.tsx      |       0 |        0 |       0 |       0 | 1-733             
+  skeleton.tsx     |       0 |        0 |       0 |       0 | 1-13              
+  slider.tsx       |       0 |        0 |       0 |       0 | 1-61              
+  sonner.tsx       |       0 |        0 |       0 |       0 | 1-23              
+  spinner.tsx      |       0 |        0 |       0 |       0 | 1-16              
+  switch.tsx       |       0 |        0 |       0 |       0 | 1-29              
+  table.tsx        |       0 |        0 |       0 |       0 | 1-114             
+  tabs.tsx         |       0 |        0 |       0 |       0 | 1-64              
+  textarea.tsx     |       0 |        0 |       0 |       0 | 1-67              
+  toggle-group.tsx |       0 |        0 |       0 |       0 | 1-73              
+  toggle.tsx       |       0 |        0 |       0 |       0 | 1-45              
+  tooltip.tsx      |       0 |        0 |       0 |       0 | 1-59              
+ ...d/src/contexts |    16.2 |    33.33 |   28.57 |    16.2 |                   
+  ...leContext.tsx |   79.54 |       50 |      40 |   79.54 | ...97-100,103-104 
+  ...ntContext.tsx |       0 |        0 |       0 |       0 | 1-236             
+  ThemeContext.tsx |       0 |        0 |       0 |       0 | 1-108             
+ ...tend/src/hooks |       0 |        0 |       0 |       0 |                   
+  ...omposition.ts |       0 |        0 |       0 |       0 | 1-81              
+  useMobile.tsx    |       0 |        0 |       0 |       0 | 1-21              
+  usePersistFn.ts  |       0 |        0 |       0 |       0 | 1-20              
+ ...ontend/src/lib |       0 |        0 |       0 |       0 |                   
+  trpc.ts          |       0 |        0 |       0 |       0 | 1-4               
+  utils.ts         |       0 |        0 |       0 |       0 | 1-6               
+ ...tend/src/pages |       0 |        0 |       0 |       0 |                   
+  AboutPage.tsx    |       0 |        0 |       0 |       0 | 1-126             
+  AlertsPage.tsx   |       0 |        0 |       0 |       0 | 1-174             
+  ...tShowcase.tsx |       0 |        0 |       0 |       0 | 1-1437            
+  Home.tsx         |       0 |        0 |       0 |       0 | 1-124             
+  LoginPage.tsx    |       0 |        0 |       0 |       0 | 1-240             
+  NotFound.tsx     |       0 |        0 |       0 |       0 | 1-52              
+  PatientsPage.tsx |       0 |        0 |       0 |       0 | 1-288             
+  ReportPage.tsx   |       0 |        0 |       0 |       0 | 1-356             
+  RiskPage.tsx     |       0 |        0 |       0 |       0 | 1-377             
+  SettingsPage.tsx |       0 |        0 |       0 |       0 | 1-455             
+  ...ationPage.tsx |       0 |        0 |       0 |       0 | 1-686             
+  TwinPage.tsx     |       0 |        0 |       0 |       0 | 1-1233            
+  VitalsPage.tsx   |       0 |        0 |       0 |       0 | 1-1113            
+ ...win (2)/shared |    18.6 |       80 |   42.85 |    18.6 |                   
+  clinicalFlow.ts  |     100 |      100 |     100 |     100 |                   
+  ...icalReport.ts |     100 |       84 |     100 |     100 | 70-71,88          
+  const.ts         |   36.36 |      100 |       0 |   36.36 | 18,21-37          
+  ...inContract.ts |       0 |        0 |       0 |       0 | 1-154             
+  types.ts         |       0 |        0 |       0 |       0 | 1-7               
+ ...)/shared/_core |     100 |      100 |      40 |     100 |                   
+  errors.ts        |     100 |      100 |      40 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+
+> aegis-digital-twin@1.0.0 test:python C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> python -m compileall engine/ml && pytest engine/ml/test_ml_pipeline.py && python engine/ml/infer.py --test
+
+Listing 'engine/ml'...
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+plugins: anyio-3.7.1, platformdirs-4.15.1
+collected 6 items
+
+engine\ml\test_ml_pipeline.py ......                                     [100%]
+
+============================== 6 passed in 5.15s ==============================
+C:\Users\msasa\AppData\Local\Programs\Python\Python312\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\msasa\AppData\Local\Programs\Python\Python312\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\msasa\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\msasa\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\msasa\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Testing P001...
+P001 Result: {
+  "status": "success",
+  "task": "P001_Cardiovascular",
+  "model_version": "Extra Trees",
+  "decision_threshold": 0.5,
+  "prediction": 0,
+  "risk_level": "Low",
+  "score": 18.3,
+  "probabilities": {
+    "class_0": 0.8171,
+    "class_1": 0.1829,
+    "risk_score_percent": 18.3
+  },
+  "missing_features": [],
+  "feature_provenance": {
+    "age": "measured",
+    "sex": "measured",
+    "cp": "measured",
+    "trestbps": "measured",
+    "chol": "measured",
+    "fbs": "measured",
+    "restecg": "measured",
+    "thalach": "measured",
+    "exang": "measured",
+    "oldpeak": "measured",
+    "slope": "measured",
+    "ca": "measured",
+    "thal": "measured"
+  },
+  "prediction_confidence": "High (all model features provided)",
+  "vital_signs_only": false,
+  "research_only": false,
+  "dataset_reference": "UCI Heart Disease (Cleveland benchmark)",
+  "limitations": [
+    "Research benchmark model; not for autonomous clinical dosing."
+  ]
+}
+
+Testing P002...
+P002 Result: {
+  "status": "success",
+  "task": "P002_RespiratorySeverity",
+  "model_version": "HistGradientBoosting",
+  "decision_threshold": 0.5,
+  "prediction": 1,
+  "risk_level": "High",
+  "score": 99.9,
+  "probabilities": {
+    "class_0": 0.001,
+    "class_1": 0.999,
+    "risk_score_percent": 99.9
+  },
+  "missing_features": [
+    "red_cells",
+    "hemoglobin",
+    "hematocrit",
+    "neutrophil",
+    "leukocyte",
+    "lymphocyte"
+  ],
+  "feature_provenance": {
+    "age": "measured",
+    "gender": "measured",
+    "heart_rate": "measured",
+    "resp_rate": "measured",
+    "spo2": "measured",
+    "systolic": "measured",
+    "diastolic": "measured",
+    "bmi": "measured",
+    "red_cells": "unavailable",
+    "hemoglobin": "unavailable",
+    "hematocrit": "unavailable",
+    "neutrophil": "unavailable",
+    "leukocyte": "unavailable",
+    "lymphocyte": "unavailable",
+    "platelets": "measured",
+    "urea": "measured",
+    "creatinine": "measured"
+  },
+  "prediction_confidence": "Low (6/17 features missing/imputed)",
+  "vital_signs_only": false,
+  "research_only": false,
+  "dataset_reference": "Mendeley COVID-19 Clinical Severity dataset (DOI: 10.17632/cy8b8kvfdf.2)",
+  "limitations": [
+    "Small sample cohort (N=50 total; N_train=40, N_test=10); wide confidence intervals.",
+    "Original clinical criteria for Severity Level 1-3 assignment are not documented in the Excel sheet; SpO2/RR may overlap with severity labels.",
+    "Post-admission treatments strictly excluded to prevent target leakage."
+  ]
+}
+
+Testing P003...
+P003 Result: {
+  "status": "success",
+  "task": "P003_DiabetesReadmission",
+  "model_version": "Hybrid HGB (Balanced) + L2-LR (Balanced)",
+  "decision_threshold": 0.51,
+  "prediction": 1,
+  "risk_level": "Medium",
+  "score": 53.8,
+  "probabilities": {
+    "class_0": 0.4623,
+    "class_1": 0.5377,
+    "risk_score_percent": 53.8
+  },
+  "missing_features": [],
+  "feature_provenance": {
+    "time_in_hospital": "measured",
+    "num_lab_procedures": "measured",
+    "num_procedures": "measured",
+    "num_medications": "measured",
+    "number_outpatient": "measured",
+    "number_emergency": "measured",
+    "number_inpatient": "measured",
+    "number_diagnoses": "measured",
+    "race": "measured",
+    "gender": "measured",
+    "age": "measured",
+    "max_glu_serum": "measured",
+    "A1Cresult": "measured",
+    "change": "measured",
+    "diabetesMed": "measured"
+  },
+  "prediction_confidence": "High (all model features provided)",
+  "vital_signs_only": false,
+  "research_only": false,
+  "dataset_reference": "UCI Diabetes 130-US Hospitals (1999-2008)",
+  "limitations": [
+    "Research benchmark model; not for autonomous clinical dosing."
+  ]
+}
+
+Testing P004 (Vital-Signs-Only)...
+P004 Result: {
+  "status": "success",
+  "task": "P004_HypotensionRisk",
+  "model_version": "Extra Trees (Balanced)",
+  "decision_threshold": 0.5,
+  "prediction": 0,
+  "risk_level": "Low",
+  "score": 24.3,
+  "probabilities": {
+    "class_0": 0.7571,
+    "class_1": 0.2429,
+    "risk_score_percent": 24.3
+  },
+  "missing_features": [],
+  "feature_provenance": {
+    "hr": "measured",
+    "sbp": "measured",
+    "dbp": "measured",
+    "mbp": "measured",
+    "spo2": "measured",
+    "rr": "measured",
+    "pulse_pressure": "measured",
+    "shock_index": "measured"
+  },
+  "prediction_confidence": "High (all model features provided)",
+  "vital_signs_only": true,
+  "research_only": true,
+  "dataset_reference": "VitalDB High-Frequency Intraoperative Telemetry",
+  "limitations": [
+    "Research benchmark model; not for autonomous clinical dosing."
+  ]
+}
+
+> aegis-digital-twin@1.0.0 build C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> vite build && esbuild backend/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+
+vite v7.1.9 building for production...
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /index.html. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /index.html. Is the variable mistyped?
+<script src="%VITE_ANALYTICS_ENDPOINT%/umami"> in "/index.html" can't be bundled without type="module" attribute
+transforming...
+✓ 2973 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/public/assets/draco_wasm_wrapper-fZCQGLGb.js     58.46 kB
+../dist/public/assets/draco_wasm_wrapper-DxJM36Ib.js     58.76 kB
+../dist/public/assets/draco_decoder-Z1_iN-Ht.wasm       192.42 kB │ gzip:  63.46 kB
+../dist/public/assets/draco_decoder-C32yEggz.wasm       285.75 kB │ gzip:  88.64 kB
+../dist/public/index.html                               368.07 kB │ gzip: 105.68 kB
+../dist/public/assets/draco_decoder-fzg4nYZr.js         719.41 kB
+../dist/public/assets/index-C9kSppVn.css                178.12 kB │ gzip:  26.94 kB
+../dist/public/assets/index-CeYDwiEZ.js               2,247.38 kB │ gzip: 622.94 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 27.10s
+
+  dist\index.js  210.4kb
+
+Done in 117ms
+
+> aegis-digital-twin@1.0.0 test:e2e C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)
+> playwright test
+
+[WebServer] [OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+
+Running 7 tests using 1 worker
+
+[WebServer] [Auth] Missing session cookie
+  ok 1 [chromium] › e2e\aegis.spec.ts:4:3 › AEGIS Full-Stack Browser E2E Suite › backend health and unauthenticated REST API protection (92ms)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 2 [chromium] › e2e\aegis.spec.ts:14:3 › AEGIS Full-Stack Browser E2E Suite › all primary routes render without uncaught page errors (9.1s)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 3 [chromium] › e2e\aegis.spec.ts:27:3 › AEGIS Full-Stack Browser E2E Suite › 3D Digital Twin renders canvas and toggles anatomy layers without R3F errors (9.6s)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 4 [chromium] › e2e\aegis.spec.ts:47:3 › AEGIS Full-Stack Browser E2E Suite › ML Risk Intelligence page displays P001, P002, P003 cohorts (1.7s)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 5 [chromium] › e2e\aegis.spec.ts:54:3 › AEGIS Full-Stack Browser E2E Suite › Drug Simulation page displays catalog and controls (1.7s)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 6 [chromium] › e2e\aegis.spec.ts:59:3 › AEGIS Full-Stack Browser E2E Suite › Settings page switches Light, Dark, and System theme immediately (1.7s)
+[WebServer] URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+[WebServer]     at decodeURIComponent (<anonymous>)
+[WebServer]     at decode_param (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:172:12)
+[WebServer]     at Layer.match (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\layer.js:123:27)
+[WebServer]     at matchLayer (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:585:18)
+[WebServer]     at next (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\express@4.22.3\node_modules\express\lib\router\index.js:226:15)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:121:7)
+[WebServer]     at SendStream.emit (node:events:509:28)
+[WebServer]     at SendStream.error (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:270:17)
+[WebServer]     at SendStream.pipe (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\send@0.19.0\node_modules\send\index.js:515:10)
+[WebServer]     at serveStatic (C:\Users\msasa\OneDrive\Desktop\aegis-digital-twin (2)\node_modules\.pnpm\serve-static@1.16.2\node_modules\serve-static\index.js:125:12)
+[WebServer] [Auth] Missing session cookie
+[WebServer] [Auth] Missing session cookie
+  ok 7 [chromium] › e2e\aegis.spec.ts:71:3 › AEGIS Full-Stack Browser E2E Suite › responsive mobile viewport renders cleanly without horizontal overflow (1.9s)
+
+  7 passed (34.9s)

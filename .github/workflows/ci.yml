@@ -9,6 +9,20 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: aegis_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
     steps:
       - uses: actions/checkout@v4
 
@@ -28,16 +42,24 @@ jobs:
       - name: Install Node dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Production dependency security audit
+        run: pnpm audit --prod
+
       - name: Install Python ML & test dependencies
         run: pip install numpy pandas scipy scikit-learn xgboost lightgbm imbalanced-learn joblib openpyxl pytest
 
       - name: TypeScript type check
         run: pnpm run check
 
-      - name: Python compile & ML unit tests
+      - name: Apply Drizzle MySQL schema migrations
+        env:
+          DATABASE_URL: mysql://root:root@127.0.0.1:3306/aegis_test
+        run: pnpm run db:push
+
+      - name: Python compile, unit tests & ML inference
         run: |
           python -m compileall engine/ml
-          pytest engine/ml/test_ml_pipeline.py
+          pytest engine/ml/test_ml_pipeline.py -v
           python engine/ml/infer.py --test
 
       - name: Vitest suite with coverage
@@ -45,3 +67,8 @@ jobs:
 
       - name: Production build
         run: pnpm run build
+
+      - name: Install Playwright Chromium & run browser E2E tests
+        run: |
+          pnpm exec playwright install chromium --with-deps
+          pnpm run test:e2e
