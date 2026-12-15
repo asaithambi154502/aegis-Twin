@@ -140,27 +140,30 @@ function buildContractDigitalTwin(twin: UnifiedDigitalTwin): PatientDigitalTwin 
       compositeRiskScore: twin.predicted.compositeRiskScore,
       compositeRiskLevel: twin.predicted.compositeRiskLevel,
       models: {
-        cardiovascular: twin.predicted.cardiovascularRisk
-          ? {
-              score: twin.predicted.cardiovascularRisk.score,
-              riskLevel: twin.predicted.cardiovascularRisk.risk_level,
-              modelVersion: twin.predicted.cardiovascularRisk.model_version,
-            }
-          : undefined,
-        respiratory: twin.predicted.respiratorySeverity
-          ? {
-              score: twin.predicted.respiratorySeverity.score,
-              riskLevel: twin.predicted.respiratorySeverity.risk_level,
-              modelVersion: twin.predicted.respiratorySeverity.model_version,
-            }
-          : undefined,
-        diabetesReadmission: twin.predicted.diabetesReadmission
-          ? {
-              score: twin.predicted.diabetesReadmission.score,
-              riskLevel: twin.predicted.diabetesReadmission.risk_level,
-              modelVersion: twin.predicted.diabetesReadmission.model_version,
-            }
-          : undefined,
+        cardiovascular:
+          twin.predicted.cardiovascularRisk && twin.predicted.cardiovascularRisk.score !== null
+            ? {
+                score: twin.predicted.cardiovascularRisk.score,
+                riskLevel: twin.predicted.cardiovascularRisk.risk_level,
+                modelVersion: twin.predicted.cardiovascularRisk.model_version,
+              }
+            : undefined,
+        respiratory:
+          twin.predicted.respiratorySeverity && twin.predicted.respiratorySeverity.score !== null
+            ? {
+                score: twin.predicted.respiratorySeverity.score,
+                riskLevel: twin.predicted.respiratorySeverity.risk_level,
+                modelVersion: twin.predicted.respiratorySeverity.model_version,
+              }
+            : undefined,
+        diabetesReadmission:
+          twin.predicted.diabetesReadmission && twin.predicted.diabetesReadmission.score !== null
+            ? {
+                score: twin.predicted.diabetesReadmission.score,
+                riskLevel: twin.predicted.diabetesReadmission.risk_level,
+                modelVersion: twin.predicted.diabetesReadmission.model_version,
+              }
+            : undefined,
       },
       disclaimer: twin.predicted.disclaimer,
     },

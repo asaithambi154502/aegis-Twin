@@ -8,24 +8,33 @@ import fs from "fs";
 import path from "path";
 
 export type MLPredictionResult = {
-  status: "success" | "error";
+  status: "success" | "insufficient_data" | "error";
   task: string;
   model_version: string;
-  prediction: number;
-  risk_level: "Low" | "Medium" | "High";
-  score: number;
+  decision_threshold?: number;
+  prediction: number | null;
+  risk_level: "Low" | "Medium" | "High" | "Unknown";
+  score: number | null;
   probabilities?: {
     class_0: number;
     class_1: number;
     risk_score_percent: number;
   };
+  missing_features?: string[];
+  feature_provenance?: Record<string, string>;
+  prediction_confidence?: string;
+  vital_signs_only?: boolean;
+  research_only?: boolean;
   dataset_reference?: string;
   limitations?: string[];
   error?: string;
 };
 
-export function normalizeMLTask(task: string): "P001_Cardiovascular" | "P002_RespiratorySeverity" | "P003_DiabetesReadmission" {
+export function normalizeMLTask(
+  task: string
+): "P001_Cardiovascular" | "P002_RespiratorySeverity" | "P003_DiabetesReadmission" | "P004_HypotensionRisk" {
   const t = task.toUpperCase().trim();
+  if (t.includes("004") || t.includes("HYPOTEN") || t.includes("VITALDB")) return "P004_HypotensionRisk";
   if (t.includes("001") || t.includes("CARDIO")) return "P001_Cardiovascular";
   if (t.includes("002") || t.includes("RESP")) return "P002_RespiratorySeverity";
   if (t.includes("003") || t.includes("DIABET") || t.includes("READM")) return "P003_DiabetesReadmission";
@@ -33,8 +42,14 @@ export function normalizeMLTask(task: string): "P001_Cardiovascular" | "P002_Res
 }
 
 export async function runMLInference(
-  rawTask: "P001_Cardiovascular" | "P002_RespiratorySeverity" | "P003_DiabetesReadmission" | string,
-  features: Record<string, number | string>
+  rawTask:
+    | "P001_Cardiovascular"
+    | "P002_RespiratorySeverity"
+    | "P003_DiabetesReadmission"
+    | "P004_HypotensionRisk"
+    | string,
+  features: Record<string, number | string | null | undefined>,
+  options?: { provenance?: Record<string, string>; strictValidation?: boolean }
 ): Promise<MLPredictionResult> {
   const task = normalizeMLTask(rawTask);
   return new Promise((resolve) => {
@@ -62,9 +77,9 @@ export async function runMLInference(
         prediction: 0,
         risk_level: "Low",
         score: 0,
-        error: "Python ML inference timed out after 15000ms",
+        error: "Python ML inference timed out after 30000ms",
       });
-    }, 15000);
+    }, 30000);
 
     child.stdout.on("data", (data) => {
       stdout += data.toString();
@@ -109,7 +124,14 @@ export async function runMLInference(
       }
     });
 
-    child.stdin.write(JSON.stringify({ task, features }));
+    child.stdin.write(
+      JSON.stringify({
+        task,
+        features,
+        provenance: options?.provenance,
+        strict_validation: options?.strictValidation ?? false,
+      })
+    );
     child.stdin.end();
   });
 }

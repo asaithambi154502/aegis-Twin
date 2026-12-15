@@ -208,8 +208,14 @@ export function simulateCardiovascularTrajectory(
     // 6. Cardiac Output (L/min)
     const currentCO = (currentHR * currentSV) / 1000.0;
 
-    // 7. Resulting Mean Arterial Pressure (mmHg)
-    currentMAP = (currentCO * currentSVR) / 80.0;
+    // 7. Two-Element Windkessel RC Arterial ODE: C_art * d(MAP)/dt = CO - MAP / R_pru
+    // C_art = 1.8 mL/mmHg = 0.0018 L/mmHg; R_pru = SVR / 80 [mmHg*min/L]
+    // Analytical exponential step guarantees unconditional numerical stability for dt > 0.
+    const C_art_L_per_mmHg = 0.0018;
+    const R_pru = currentSVR / 80.0;
+    const steadyStateMAP = currentCO * R_pru;
+    const tauRC = Math.max(1e-4, R_pru * C_art_L_per_mmHg);
+    currentMAP = steadyStateMAP + (currentMAP - steadyStateMAP) * Math.exp(-dt / tauRC);
     currentMAP = Math.max(40, Math.min(220, currentMAP));
 
     // Estimate SBP & DBP from MAP and pulse pressure
@@ -264,16 +270,16 @@ export function simulateCardiovascularTrajectory(
     trajectory,
     checkpoints,
     assumptions: [
-      "Two-compartment Windkessel approximation of systemic arterial impedance across 4-hour horizon.",
+      "Two-element Windkessel RC arterial model (C_art = 1.8 mL/mmHg = 0.0018 L/mmHg, R_pru = SVR/80) integrated via unconditionally stable exponential step.",
       "First-order autonomic baroreflex adjustment with time constant tau = 8.0 min.",
-      "One-compartment oral/systemic absorption and first-order elimination PK.",
-      "Hill-type receptor pharmacodynamics with documented EC50 and Emax bounds.",
-      "Linearized Frank-Starling preload-afterload coupling."
+      "One-compartment Bateman absorption and first-order elimination PK with prototype constants (Vd = 50.0 L; non-clinical research assumptions).",
+      "Hill-type receptor pharmacodynamics (Hill coefficient n = 1) with prototype EC50 and Emax bounds.",
+      "Linearized Frank-Starling preload-afterload coupling and pulse-pressure SV heuristic."
     ],
     equations: {
       cardiacOutput: "CO = (HR * SV) / 1000  [L/min]",
       systemicVascularResistance: "SVR = 80 * MAP / CO  [dyn·s/cm^5]",
-      meanArterialPressure: "MAP = (1/3)*SBP + (2/3)*DBP  [mmHg]",
+      meanArterialPressure: "C_art * d(MAP)/dt = CO - MAP / (SVR/80)  [mmHg]",
       baroreflexDifferential: "d(HR)/dt = (1/tau_baro) * [HR_target(MAP) - HR(t)]",
       pharmacokinetics: "Cp(t) = [Dose * ka / (Vd * (ka - ke))] * [exp(-ke*t) - exp(-ka*t)]"
     }

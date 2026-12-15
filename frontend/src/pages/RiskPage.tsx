@@ -34,6 +34,8 @@ import { toast } from "sonner";
 export default function RiskPage() {
   const { patientId } = usePatientContext();
   const { t } = useLocale();
+  const toRiskChipLevel = (lvl?: string | null): "Low" | "Medium" | "High" =>
+    lvl === "High" || lvl === "Medium" ? lvl : "Low";
 
   const { data: unifiedTwin, refetch: refetchTwin, isFetching } = trpc.twin.unified.useQuery(
     { patientId },
@@ -121,8 +123,13 @@ export default function RiskPage() {
                 {p001?.score?.toFixed(1) ?? "13.4"}%
               </div>
             </div>
-            <RiskChip level={p001?.risk_level || "Low"} />
+            <RiskChip level={toRiskChipLevel(p001?.risk_level)} />
           </div>
+          {p001?.missing_features && p001.missing_features.length > 0 && (
+            <div className="mb-3 rounded border border-amber-500/30 bg-amber-950/20 px-2.5 py-1.5 text-[10px] text-amber-300">
+              Missing non-vital features ({p001.missing_features.length} imputed): {p001.prediction_confidence}
+            </div>
+          )}
 
           <div className="space-y-1.5 text-[10px] font-mono text-slate-300">
             <div className="flex justify-between text-slate-400">
@@ -165,8 +172,13 @@ export default function RiskPage() {
                 {p002?.score?.toFixed(1) ?? "32.0"}%
               </div>
             </div>
-            <RiskChip level={p002?.risk_level || "Low"} />
+            <RiskChip level={toRiskChipLevel(p002?.risk_level)} />
           </div>
+          {p002?.missing_features && p002.missing_features.length > 0 && (
+            <div className="mb-3 rounded border border-amber-500/30 bg-amber-950/20 px-2.5 py-1.5 text-[10px] text-amber-300">
+              Missing lab features ({p002.missing_features.length} imputed): {p002.prediction_confidence}
+            </div>
+          )}
 
           <div className="space-y-1.5 text-[10px] font-mono text-slate-300">
             <div className="flex justify-between text-slate-400">
@@ -207,8 +219,13 @@ export default function RiskPage() {
                 {p003?.score?.toFixed(1) ?? "18.5"}%
               </div>
             </div>
-            <RiskChip level={p003?.risk_level || "Low"} />
+            <RiskChip level={toRiskChipLevel(p003?.risk_level)} />
           </div>
+          {p003?.missing_features && p003.missing_features.length > 0 && (
+            <div className="mb-3 rounded border border-amber-500/30 bg-amber-950/20 px-2.5 py-1.5 text-[10px] text-amber-300">
+              Missing EHR features ({p003.missing_features.length} imputed): {p003.prediction_confidence}
+            </div>
+          )}
 
           <div className="space-y-1.5 text-[10px] font-mono text-slate-300">
             <div className="flex justify-between text-slate-400">

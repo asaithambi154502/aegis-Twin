@@ -32,7 +32,7 @@ describe("Patient State Engine — Digital Twin State Separation", () => {
     expect(twin.simulated).toBeDefined();
 
     expect(twin.observed.source).toBe("sensor_telemetry");
-    expect(twin.estimated.estimatorVersion).toBe("Kalman-Hemodynamics-v2.1");
+    expect(twin.estimated.estimatorVersion).toBe("Algebraic-Hemodynamics-v2.2");
     expect(typeof twin.estimated.meanArterialPressure).toBe("number");
     expect(twin.predicted.disclaimer).toContain("Research Prototype");
     expect(twin.simulated.isHypothetical).toBe(true);

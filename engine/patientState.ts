@@ -96,6 +96,7 @@ export type PredictedState = {
   cardiovascularRisk?: MLPredictionResult;
   respiratorySeverity?: MLPredictionResult;
   diabetesReadmission?: MLPredictionResult;
+  hypotensionRisk?: MLPredictionResult;
   compositeRiskScore: number;
   compositeRiskLevel: "Low" | "Medium" | "High";
   ruleAlerts: ClinicalRuleAlert[];
@@ -277,67 +278,119 @@ export async function refreshMLPredictions(patientId: string): Promise<Predicted
   const { age, sex } = twin.demographics;
   const sexCode = sex === "Male" ? 1 : 0;
 
-  // Run P001 Cardiovascular ML model
-  const p001 = await runMLInference("P001_Cardiovascular", {
-    age,
-    sex: sexCode,
-    cp: vitals.systolic > 140 ? 3 : 1,
-    trestbps: vitals.systolic,
-    chol: 215,
-    fbs: vitals.glucose > 120 ? 1 : 0,
-    restecg: vitals.heartRate > 100 ? 1 : 0,
-    thalach: Math.min(190, 220 - age),
-    exang: 0,
-    oldpeak: vitals.systolic > 150 ? 1.5 : 0.2,
-    slope: 1,
-    ca: 0,
-    thal: 3,
-  });
+  // Run P001 Cardiovascular ML model (only measured vitals/demographics + explicit unavailable for missing ECG/labs)
+  const p001 = await runMLInference(
+    "P001_Cardiovascular",
+    {
+      age,
+      sex: sexCode,
+      cp: null,
+      trestbps: vitals.systolic,
+      chol: null,
+      fbs: vitals.glucose > 120 ? 1 : 0,
+      restecg: null,
+      thalach: null,
+      exang: null,
+      oldpeak: null,
+      slope: null,
+      ca: null,
+      thal: null,
+    },
+    { provenance: { age: "measured", sex: "measured", trestbps: "measured", fbs: "estimated" } }
+  );
 
-  // Run P002 Respiratory Severity ML model
-  const p002 = await runMLInference("P002_RespiratorySeverity", {
-    age,
-    gender: sexCode === 1 ? 1 : 2,
-    bmi: 24.5,
-    heart_rate: vitals.heartRate,
-    resp_rate: vitals.respRate,
-    spo2: vitals.spo2,
-    systolic: vitals.systolic,
-    diastolic: vitals.diastolic,
-    red_cells: 4.6,
-    hemoglobin: 13.8,
-    hematocrit: 41.2,
-    neutrophil: 68.0,
-    leukocyte: 7200,
-    lymphocyte: 22.0,
-    platelets: 230,
-    urea: 32,
-    creatinine: 0.95,
-  });
+  // Run P002 Respiratory Severity ML model (measured vitals + explicit unavailable for missing CBC/renal labs)
+  const p002 = await runMLInference(
+    "P002_RespiratorySeverity",
+    {
+      age,
+      gender: sexCode === 1 ? 1 : 2,
+      bmi: null,
+      heart_rate: vitals.heartRate,
+      resp_rate: vitals.respRate,
+      spo2: vitals.spo2,
+      systolic: vitals.systolic,
+      diastolic: vitals.diastolic,
+      red_cells: null,
+      hemoglobin: null,
+      hematocrit: null,
+      neutrophil: null,
+      leukocyte: null,
+      lymphocyte: null,
+      platelets: null,
+      urea: null,
+      creatinine: null,
+    },
+    {
+      provenance: {
+        age: "measured",
+        gender: "measured",
+        heart_rate: "measured",
+        resp_rate: "measured",
+        spo2: "measured",
+        systolic: "measured",
+        diastolic: "measured",
+      },
+    }
+  );
 
-  // Run P003 Diabetes Readmission ML model
-  const p003 = await runMLInference("P003_DiabetesReadmission", {
-    time_in_hospital: 4,
-    num_lab_procedures: 45,
-    num_procedures: 1,
-    num_medications: 12,
-    number_outpatient: 0,
-    number_emergency: 0,
-    number_inpatient: 1,
-    number_diagnoses: 6,
-    race: "Caucasian",
-    gender: sex,
-    age: `[${Math.floor(age / 10) * 10}-${Math.floor(age / 10) * 10 + 10})`,
-    max_glu_serum: vitals.glucose > 200 ? ">200" : "None",
-    A1Cresult: vitals.glucose > 160 ? ">8" : "None",
-    change: "Ch",
-    diabetesMed: "Yes",
-  });
+  // Run P003 Diabetes Readmission ML model (only glucose-derived proxies & demographics; EHR utilization unavailable)
+  const p003 = await runMLInference(
+    "P003_DiabetesReadmission",
+    {
+      time_in_hospital: null,
+      num_lab_procedures: null,
+      num_procedures: null,
+      num_medications: null,
+      number_outpatient: null,
+      number_emergency: null,
+      number_inpatient: null,
+      number_diagnoses: null,
+      race: null,
+      gender: sex,
+      age: `[${Math.floor(age / 10) * 10}-${Math.floor(age / 10) * 10 + 10})`,
+      max_glu_serum: vitals.glucose > 200 ? ">200" : "None",
+      A1Cresult: vitals.glucose > 160 ? ">8" : "None",
+      change: null,
+      diabetesMed: null,
+    },
+    { provenance: { gender: "measured", age: "measured", max_glu_serum: "estimated", A1Cresult: "estimated" } }
+  );
+
+  // Run P004 Vital-Signs-Only Acute Hypotension Model (100% genuine vital features, zero lab fallbacks)
+  const mbp = Math.round(((vitals.systolic + 2 * vitals.diastolic) / 3) * 10) / 10;
+  const pulsePressure = Math.max(20, vitals.systolic - vitals.diastolic);
+  const shockIndex = Math.round((vitals.heartRate / Math.max(vitals.systolic, 30)) * 1000) / 1000;
+  const p004 = await runMLInference(
+    "P004_HypotensionRisk",
+    {
+      hr: vitals.heartRate,
+      sbp: vitals.systolic,
+      dbp: vitals.diastolic,
+      mbp,
+      spo2: vitals.spo2,
+      rr: vitals.respRate,
+      pulse_pressure: pulsePressure,
+      shock_index: shockIndex,
+    },
+    {
+      provenance: {
+        hr: "measured",
+        sbp: "measured",
+        dbp: "measured",
+        mbp: "estimated",
+        spo2: "measured",
+        rr: "measured",
+        pulse_pressure: "estimated",
+        shock_index: "estimated",
+      },
+    }
+  );
 
   const scores = [
-    p001.status === "success" ? p001.score : 30,
-    p002.status === "success" ? p002.score : 20,
-    p003.status === "success" ? p003.score : 15,
+    p001.status === "success" && p001.score !== null ? p001.score : 30,
+    p002.status === "success" && p002.score !== null ? p002.score : 20,
+    p003.status === "success" && p003.score !== null ? p003.score : 15,
   ];
   const compositeScore = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
   const compositeLevel: PredictedState["compositeRiskLevel"] =
@@ -346,6 +399,7 @@ export async function refreshMLPredictions(patientId: string): Promise<Predicted
   twin.predicted.cardiovascularRisk = p001;
   twin.predicted.respiratorySeverity = p002;
   twin.predicted.diabetesReadmission = p003;
+  twin.predicted.hypotensionRisk = p004;
   twin.predicted.compositeRiskScore = compositeScore;
   twin.predicted.compositeRiskLevel = compositeLevel;
   twin.predicted.timestamp = new Date();
@@ -832,7 +886,7 @@ function computeEstimations(
 
   return {
     timestamp: new Date(),
-    estimatorVersion: "Kalman-Hemodynamics-v2.1",
+    estimatorVersion: "Algebraic-Hemodynamics-v2.2",
     meanArterialPressure: MAP,
     cardiacOutput,
     strokeVolume,

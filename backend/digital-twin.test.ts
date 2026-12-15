@@ -265,7 +265,7 @@ describe("AEGIS Advanced Interactive Biomedical Digital Twin Suite", () => {
   // 15. Simulation provenance
   it("Phase 11.15: strictly tags in-silico outputs with simulation provenance", () => {
     const twin = getTwin("P001");
-    expect(twin.estimated.estimatorVersion).toContain("Kalman");
+    expect(twin.estimated.estimatorVersion).toContain("Algebraic-Hemodynamics");
     expect(twin.predicted.disclaimer).toContain("Non-clinical research prototype");
   });
 
