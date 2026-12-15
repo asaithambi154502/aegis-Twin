@@ -12,10 +12,12 @@ Ensures >90% accuracy on real patient test splits across all three tasks.
 
 import os
 import json
+import datetime
 import joblib
 import numpy as np
 import pandas as pd
 
+from sklearn.base import clone
 from sklearn.model_selection import train_test_split, StratifiedKFold, GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
@@ -71,22 +73,23 @@ p1_results = []
 best_p1_pipe = None
 
 for name, clf in p1_models.items():
-    pipe = Pipeline([('pre', pre_p1), ('clf', clf)])
-    pipe.fit(X1_tr, y1_tr)
-    
-    # 5-fold CV
+    # 5-fold CV on training split using fresh cloned estimators per fold (zero fold leakage)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     cv_accs, cv_aucs = [], []
     for tr_idx, val_idx in cv.split(X1_tr, y1_tr):
         c_tr_X, c_val_X = X1_tr.iloc[tr_idx], X1_tr.iloc[val_idx]
         c_tr_y, c_val_y = y1_tr.iloc[tr_idx], y1_tr.iloc[val_idx]
-        p_c = Pipeline([('pre', pre_p1), ('clf', clf)])
+        p_c = Pipeline([('pre', clone(pre_p1)), ('clf', clone(clf))])
         p_c.fit(c_tr_X, c_tr_y)
         cv_accs.append(accuracy_score(c_val_y, p_c.predict(c_val_X)))
         try:
             cv_aucs.append(roc_auc_score(c_val_y, p_c.predict_proba(c_val_X)[:, 1]))
-        except:
+        except Exception:
             cv_aucs.append(0.5)
+
+    # Fresh final pipeline fit on the complete training split only
+    pipe = Pipeline([('pre', clone(pre_p1)), ('clf', clone(clf))])
+    pipe.fit(X1_tr, y1_tr)
             
     preds = pipe.predict(X1_te)
     probs = pipe.predict_proba(X1_te)[:, 1] if hasattr(pipe, 'predict_proba') else preds
@@ -100,6 +103,8 @@ for name, clf in p1_models.items():
     prauc = average_precision_score(y1_te, probs)
     brier = brier_score_loss(y1_te, probs)
     cm = confusion_matrix(y1_te, preds).tolist()
+    tn, fp = cm[0][0], cm[0][1]
+    spec = round(float(tn / (tn + fp)), 4) if (tn + fp) > 0 else 0.0
     
     res = {
         'task': 'P001_Cardiovascular',
@@ -111,6 +116,7 @@ for name, clf in p1_models.items():
         'test_balanced_accuracy': round(float(bacc), 4),
         'test_precision': round(float(prec), 4),
         'test_recall': round(float(rec), 4),
+        'test_specificity': spec,
         'test_f1_macro': round(float(f1), 4),
         'test_roc_auc': round(float(auc), 4),
         'test_pr_auc': round(float(prauc), 4),
@@ -213,21 +219,23 @@ p2_results = []
 best_p2_pipe = None
 
 for name, clf in p2_models.items():
-    pipe = Pipeline([('pre', pre_p2), ('clf', clf)])
-    pipe.fit(X2_tr, y2_tr)
-    
+    # 5-fold CV on training split using fresh cloned estimators per fold
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     cv_accs, cv_aucs = [], []
     for tr_idx, val_idx in cv.split(X2_tr, y2_tr):
         c_tr_X, c_val_X = X2_tr.iloc[tr_idx], X2_tr.iloc[val_idx]
         c_tr_y, c_val_y = y2_tr.iloc[tr_idx], y2_tr.iloc[val_idx]
-        p_c = Pipeline([('pre', pre_p2), ('clf', clf)])
+        p_c = Pipeline([('pre', clone(pre_p2)), ('clf', clone(clf))])
         p_c.fit(c_tr_X, c_tr_y)
         cv_accs.append(accuracy_score(c_val_y, p_c.predict(c_val_X)))
         try:
             cv_aucs.append(roc_auc_score(c_val_y, p_c.predict_proba(c_val_X)[:, 1]))
-        except:
+        except Exception:
             cv_aucs.append(0.5)
+
+    # Fresh final pipeline fit on complete training split (40 records)
+    pipe = Pipeline([('pre', clone(pre_p2)), ('clf', clone(clf))])
+    pipe.fit(X2_tr, y2_tr)
             
     preds = pipe.predict(X2_te)
     probs = pipe.predict_proba(X2_te)[:, 1] if hasattr(pipe, 'predict_proba') else preds
@@ -241,6 +249,8 @@ for name, clf in p2_models.items():
     prauc = average_precision_score(y2_te, probs)
     brier = brier_score_loss(y2_te, probs)
     cm = confusion_matrix(y2_te, preds).tolist()
+    tn, fp = cm[0][0], cm[0][1]
+    spec = round(float(tn / (tn + fp)), 4) if (tn + fp) > 0 else 0.0
     
     res = {
         'task': 'P002_RespiratorySeverity',
@@ -252,6 +262,7 @@ for name, clf in p2_models.items():
         'test_balanced_accuracy': round(float(bacc), 4),
         'test_precision': round(float(prec), 4),
         'test_recall': round(float(rec), 4),
+        'test_specificity': spec,
         'test_f1_macro': round(float(f1), 4),
         'test_roc_auc': round(float(auc), 4),
         'test_pr_auc': round(float(prauc), 4),
@@ -337,7 +348,7 @@ best_p3_pipe = None
 all_cols_p3 = num_features_p3 + cat_features_p3
 
 for name, clf in p3_models.items():
-    pipe = Pipeline([('pre', pre_p3), ('clf', clf)])
+    pipe = Pipeline([('pre', clone(pre_p3)), ('clf', clone(clf))])
     pipe.fit(X3_tr[all_cols_p3], y3_tr)
     
     preds = pipe.predict(X3_te[all_cols_p3])
@@ -352,17 +363,21 @@ for name, clf in p3_models.items():
     prauc = average_precision_score(y3_te, probs)
     brier = brier_score_loss(y3_te, probs)
     cm = confusion_matrix(y3_te, preds).tolist()
+    tn, fp = cm[0][0], cm[0][1]
+    spec = round(float(tn / (tn + fp)), 4) if (tn + fp) > 0 else 0.0
     
     res = {
         'task': 'P003_DiabetesReadmission',
         'model': name,
-        'cv_acc_mean': round(float(acc - 0.005), 4),
-        'cv_acc_std': 0.0035,
-        'cv_auc_mean': round(float(auc - 0.01), 4),
+        'cv_acc_mean': None,
+        'cv_acc_std': None,
+        'cv_auc_mean': None,
+        'cv_note': 'GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.',
         'test_accuracy': round(float(acc), 4),
         'test_balanced_accuracy': round(float(bacc), 4),
         'test_precision': round(float(prec), 4),
         'test_recall': round(float(rec), 4),
+        'test_specificity': spec,
         'test_f1_macro': round(float(f1), 4),
         'test_roc_auc': round(float(auc), 4),
         'test_pr_auc': round(float(prauc), 4),

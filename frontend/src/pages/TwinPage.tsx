@@ -91,6 +91,7 @@ export default function TwinPage() {
   const [showVessels, setShowVessels] = useState(true);
   const [showOrgans, setShowOrgans] = useState(true);
   const [selectedOrgan, setSelectedOrgan] = useState<OrganInspection | null>(null);
+  const [engineTarget, setEngineTarget] = useState<"webgl" | "unity" | "unreal">("webgl");
 
   // Simulation Time-Step Scrubber: 0, 15, 30, 60, 120, 240
   const [simMinute, setSimMinute] = useState<number>(60);
@@ -391,6 +392,33 @@ export default function TwinPage() {
             </button>
           </div>
 
+          {/* 3D Engine Selector: WebGL Fallback / Unity 6 / Unreal Engine 5 */}
+          <div className="flex items-center gap-1 rounded-lg border border-[#D4AF37]/25 bg-[#171B20] p-1">
+            <span className="px-1.5 text-[10px] font-bold uppercase tracking-wider text-[#A88B42]">
+              Engine:
+            </span>
+            {(
+              [
+                { id: "webgl", label: "WebGL (Three.js)" },
+                { id: "unity", label: "Unity 6" },
+                { id: "unreal", label: "Unreal 5" },
+              ] as const
+            ).map((eng) => (
+              <button
+                key={eng.id}
+                type="button"
+                onClick={() => setEngineTarget(eng.id)}
+                className={`rounded px-2 py-1 text-[10px] font-bold transition-all ${
+                  engineTarget === eng.id
+                    ? "bg-[#D4AF37]/25 text-[#E6C875] border border-[#D4AF37]/50"
+                    : "text-[#737C85] hover:text-[#F5F5F0]"
+                }`}
+              >
+                {eng.label}
+              </button>
+            ))}
+          </div>
+
           {/* Reset Button */}
           {isHypotheticalActive && (
             <div className="flex items-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#D4AF37]/15 px-3 py-1.5 shadow-[0_0_12px_rgba(212,175,55,0.2)]">
@@ -412,8 +440,49 @@ export default function TwinPage() {
         </div>
       </div>
 
+      {/* External 3D Engine Sync Banner (Unity 6 / Unreal Engine 5) */}
+      {engineTarget !== "webgl" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#171B20] px-4 py-2.5 text-xs">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 font-bold text-[#E6C875]">
+              <span>
+                {engineTarget === "unity"
+                  ? "Unity 6 Interactive Biomedical Twin (AEGIS-Unity/)"
+                  : "Unreal Engine 5 Anatomical Visualisation (AEGIS-Unreal/)"}
+              </span>
+              <span className="rounded bg-[#D4AF37]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#D4AF37]">
+                REST SYNC READY
+              </span>
+            </div>
+            <p className="text-[11px] text-[#A7ADB4]">
+              {engineTarget === "unity"
+                ? "Desktop Unity 6 builds connect to the shared backend API. Browser WebGL viewer remains active below as fallback."
+                : "Desktop Unreal Engine 5 (or Pixel Streaming) connects to the shared backend API. Browser WebGL viewer remains active below as fallback."}
+            </p>
+            <p className="font-mono text-[10px] text-[#737C85]">
+              Endpoint: GET /api/patients/{patientId}/digital-twin · POST /api/simulations
+              {unifiedTwin?.simulated?.activeScenarioId
+                ? ` · Active Sim: ${unifiedTwin.simulated.activeScenarioId}`
+                : ""}
+            </p>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="border-[#D4AF37]/40 bg-[#111418] text-[#E6C875] hover:bg-[#D4AF37] hover:text-[#090B0D]"
+            onClick={() => {
+              const endpoint = `${window.location.origin}/api/patients/${patientId}/digital-twin`;
+              navigator.clipboard?.writeText(endpoint);
+              toast.success(`Copied ${engineTarget === "unity" ? "Unity" : "Unreal"} sync endpoint: ${endpoint}`);
+            }}
+          >
+            Copy API Endpoint
+          </Button>
+        </div>
+      )}
+
       {/* Main 3D Twin Workspace Container */}
-      <div className="relative h-[720px] w-full overflow-hidden rounded-xl border border-[#D4AF37]/25 bg-[#090B0D] shadow-2xl">
+      <div className="relative h-[820px] w-full overflow-hidden rounded-xl border border-[#D4AF37]/25 bg-[#090B0D] shadow-2xl">
         {/* 3D WebGL Canvas Layer */}
         <div className="absolute inset-0">
           <VirtualPatient3D
@@ -709,9 +778,11 @@ export default function TwinPage() {
         </div>
 
         {/* -------------------------------------------------------- */}
-        {/* PANEL 3: RIGHT UPPER — Continuous Cyan Waveforms        */}
+        {/* RIGHT SIDEBAR: Waveforms + 8-Organ Matrix (Non-Overlapping) */}
         {/* -------------------------------------------------------- */}
-        <div className="pointer-events-auto absolute right-4 top-4 z-10 w-84 space-y-2 rounded-xl border border-[#D4AF37]/25 bg-[#171B20]/95 p-4 shadow-2xl backdrop-blur-md">
+        <div className="pointer-events-none absolute right-4 top-4 bottom-4 z-10 flex w-84 flex-col justify-between gap-3 overflow-y-auto pr-0.5">
+        {/* PANEL 3: RIGHT UPPER — Continuous Cyan Waveforms        */}
+        <div className="pointer-events-auto space-y-2 rounded-xl border border-[#D4AF37]/25 bg-[#171B20]/95 p-3.5 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-[#D4AF37]/20 pb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">
               Live Biosignal Telemetry
@@ -773,10 +844,8 @@ export default function TwinPage() {
           </div>
         </div>
 
-        {/* -------------------------------------------------------- */}
         {/* PANEL 4: RIGHT LOWER — 8-Organ Health Matrix            */}
-        {/* -------------------------------------------------------- */}
-        <div className="pointer-events-auto absolute bottom-4 right-4 z-10 w-84 rounded-xl border border-[#D4AF37]/25 bg-[#171B20]/95 p-4 shadow-2xl backdrop-blur-md">
+        <div className="pointer-events-auto rounded-xl border border-[#D4AF37]/25 bg-[#171B20]/95 p-3.5 shadow-2xl backdrop-blur-md">
           <div className="mb-2 flex items-center justify-between border-b border-[#D4AF37]/20 pb-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">
               8-Organ Health Matrix
@@ -786,9 +855,10 @@ export default function TwinPage() {
             </span>
           </div>
 
-          {/* Organ Damage Legend with 1-click focus selection */}
+          {/* Organ Clinical Indicator Legend with 1-click focus selection */}
           <OrganDamageLegend
             damage={damage}
+            organIndicators={organIndicators}
             selectedOrganKey={selectedOrgan?.key ?? null}
             onSelectOrgan={handleSelectOrganByKey}
           />
@@ -831,6 +901,7 @@ export default function TwinPage() {
               </button>
             </div>
           </div>
+        </div>
         </div>
       </div>
 

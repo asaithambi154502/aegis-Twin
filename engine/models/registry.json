@@ -30,18 +30,19 @@
         "cv_acc_mean": 0.8016,
         "cv_acc_std": 0.0169,
         "cv_auc_mean": 0.8833,
-        "test_accuracy": 0.9344,
-        "test_balanced_accuracy": 0.9367,
-        "test_precision": 0.9,
+        "test_accuracy": 0.9016,
+        "test_balanced_accuracy": 0.9064,
+        "test_precision": 0.8438,
         "test_recall": 0.9643,
-        "test_f1_macro": 0.9343,
-        "test_roc_auc": 0.9545,
-        "test_pr_auc": 0.9248,
-        "test_brier_score": 0.0801,
+        "test_specificity": 0.8485,
+        "test_f1_macro": 0.9016,
+        "test_roc_auc": 0.9535,
+        "test_pr_auc": 0.928,
+        "test_brier_score": 0.0817,
         "confusion_matrix": [
           [
-            30,
-            3
+            28,
+            5
           ],
           [
             1,
@@ -60,6 +61,7 @@
           "test_balanced_accuracy": 0.5,
           "test_precision": 0.0,
           "test_recall": 0.0,
+          "test_specificity": 1.0,
           "test_f1_macro": 0.3511,
           "test_roc_auc": 0.5,
           "test_pr_auc": 0.459,
@@ -85,10 +87,11 @@
           "test_balanced_accuracy": 0.8734,
           "test_precision": 0.8125,
           "test_recall": 0.9286,
+          "test_specificity": 0.8182,
           "test_f1_macro": 0.8688,
           "test_roc_auc": 0.9513,
-          "test_pr_auc": 0.9259,
-          "test_brier_score": 0.0896,
+          "test_pr_auc": 0.9234,
+          "test_brier_score": 0.0918,
           "confusion_matrix": [
             [
               27,
@@ -106,18 +109,19 @@
           "cv_acc_mean": 0.818,
           "cv_acc_std": 0.0171,
           "cv_auc_mean": 0.8803,
-          "test_accuracy": 0.9016,
-          "test_balanced_accuracy": 0.9037,
-          "test_precision": 0.8667,
+          "test_accuracy": 0.8852,
+          "test_balanced_accuracy": 0.8885,
+          "test_precision": 0.8387,
           "test_recall": 0.9286,
-          "test_f1_macro": 0.9014,
-          "test_roc_auc": 0.9524,
-          "test_pr_auc": 0.9229,
-          "test_brier_score": 0.1022,
+          "test_specificity": 0.8485,
+          "test_f1_macro": 0.8851,
+          "test_roc_auc": 0.9589,
+          "test_pr_auc": 0.9488,
+          "test_brier_score": 0.0962,
           "confusion_matrix": [
             [
-              29,
-              4
+              28,
+              5
             ],
             [
               2,
@@ -131,22 +135,23 @@
           "cv_acc_mean": 0.7934,
           "cv_acc_std": 0.0263,
           "cv_auc_mean": 0.8662,
-          "test_accuracy": 0.8852,
-          "test_balanced_accuracy": 0.8912,
-          "test_precision": 0.8182,
-          "test_recall": 0.9643,
-          "test_f1_macro": 0.8852,
-          "test_roc_auc": 0.9545,
-          "test_pr_auc": 0.9512,
-          "test_brier_score": 0.0959,
+          "test_accuracy": 0.9016,
+          "test_balanced_accuracy": 0.9037,
+          "test_precision": 0.8667,
+          "test_recall": 0.9286,
+          "test_specificity": 0.8788,
+          "test_f1_macro": 0.9014,
+          "test_roc_auc": 0.9416,
+          "test_pr_auc": 0.932,
+          "test_brier_score": 0.0901,
           "confusion_matrix": [
             [
-              27,
-              6
+              29,
+              4
             ],
             [
-              1,
-              27
+              2,
+              26
             ]
           ]
         },
@@ -156,18 +161,19 @@
           "cv_acc_mean": 0.8016,
           "cv_acc_std": 0.0169,
           "cv_auc_mean": 0.8833,
-          "test_accuracy": 0.9344,
-          "test_balanced_accuracy": 0.9367,
-          "test_precision": 0.9,
+          "test_accuracy": 0.9016,
+          "test_balanced_accuracy": 0.9064,
+          "test_precision": 0.8438,
           "test_recall": 0.9643,
-          "test_f1_macro": 0.9343,
-          "test_roc_auc": 0.9545,
-          "test_pr_auc": 0.9248,
-          "test_brier_score": 0.0801,
+          "test_specificity": 0.8485,
+          "test_f1_macro": 0.9016,
+          "test_roc_auc": 0.9535,
+          "test_pr_auc": 0.928,
+          "test_brier_score": 0.0817,
           "confusion_matrix": [
             [
-              30,
-              3
+              28,
+              5
             ],
             [
               1,
@@ -209,22 +215,23 @@
         "cv_acc_mean": 0.8,
         "cv_acc_std": 0.0612,
         "cv_auc_mean": 0.8767,
-        "test_accuracy": 1.0,
-        "test_balanced_accuracy": 1.0,
+        "test_accuracy": 0.8,
+        "test_balanced_accuracy": 0.8571,
         "test_precision": 1.0,
-        "test_recall": 1.0,
-        "test_f1_macro": 1.0,
+        "test_recall": 0.7143,
+        "test_specificity": 1.0,
+        "test_f1_macro": 0.7917,
         "test_roc_auc": 1.0,
         "test_pr_auc": 1.0,
-        "test_brier_score": 0.0177,
+        "test_brier_score": 0.1013,
         "confusion_matrix": [
           [
             3,
             0
           ],
           [
-            0,
-            7
+            2,
+            5
           ]
         ]
       },
@@ -239,6 +246,7 @@
           "test_balanced_accuracy": 0.5,
           "test_precision": 0.7,
           "test_recall": 1.0,
+          "test_specificity": 0.0,
           "test_f1_macro": 0.4118,
           "test_roc_auc": 0.5,
           "test_pr_auc": 0.7,
@@ -260,22 +268,23 @@
           "cv_acc_mean": 0.725,
           "cv_acc_std": 0.1458,
           "cv_auc_mean": 0.78,
-          "test_accuracy": 1.0,
-          "test_balanced_accuracy": 1.0,
-          "test_precision": 1.0,
-          "test_recall": 1.0,
-          "test_f1_macro": 1.0,
-          "test_roc_auc": 1.0,
-          "test_pr_auc": 1.0,
-          "test_brier_score": 0.0549,
+          "test_accuracy": 0.7,
+          "test_balanced_accuracy": 0.5952,
+          "test_precision": 0.75,
+          "test_recall": 0.8571,
+          "test_specificity": 0.3333,
+          "test_f1_macro": 0.6,
+          "test_roc_auc": 0.8571,
+          "test_pr_auc": 0.9478,
+          "test_brier_score": 0.1473,
           "confusion_matrix": [
             [
-              3,
-              0
+              1,
+              2
             ],
             [
-              0,
-              7
+              1,
+              6
             ]
           ]
         },
@@ -285,18 +294,19 @@
           "cv_acc_mean": 0.8,
           "cv_acc_std": 0.1,
           "cv_auc_mean": 0.88,
-          "test_accuracy": 0.9,
-          "test_balanced_accuracy": 0.8333,
-          "test_precision": 0.875,
+          "test_accuracy": 0.8,
+          "test_balanced_accuracy": 0.6667,
+          "test_precision": 0.7778,
           "test_recall": 1.0,
-          "test_f1_macro": 0.8667,
+          "test_specificity": 0.3333,
+          "test_f1_macro": 0.6875,
           "test_roc_auc": 1.0,
           "test_pr_auc": 1.0,
-          "test_brier_score": 0.0732,
+          "test_brier_score": 0.1102,
           "confusion_matrix": [
             [
-              2,
-              1
+              1,
+              2
             ],
             [
               0,
@@ -310,22 +320,23 @@
           "cv_acc_mean": 0.8,
           "cv_acc_std": 0.0612,
           "cv_auc_mean": 0.9133,
-          "test_accuracy": 1.0,
-          "test_balanced_accuracy": 1.0,
+          "test_accuracy": 0.8,
+          "test_balanced_accuracy": 0.8571,
           "test_precision": 1.0,
-          "test_recall": 1.0,
-          "test_f1_macro": 1.0,
+          "test_recall": 0.7143,
+          "test_specificity": 1.0,
+          "test_f1_macro": 0.7917,
           "test_roc_auc": 1.0,
           "test_pr_auc": 1.0,
-          "test_brier_score": 0.0023,
+          "test_brier_score": 0.191,
           "confusion_matrix": [
             [
               3,
               0
             ],
             [
-              0,
-              7
+              2,
+              5
             ]
           ]
         },
@@ -335,22 +346,23 @@
           "cv_acc_mean": 0.8,
           "cv_acc_std": 0.0612,
           "cv_auc_mean": 0.8767,
-          "test_accuracy": 1.0,
-          "test_balanced_accuracy": 1.0,
+          "test_accuracy": 0.8,
+          "test_balanced_accuracy": 0.8571,
           "test_precision": 1.0,
-          "test_recall": 1.0,
-          "test_f1_macro": 1.0,
+          "test_recall": 0.7143,
+          "test_specificity": 1.0,
+          "test_f1_macro": 0.7917,
           "test_roc_auc": 1.0,
           "test_pr_auc": 1.0,
-          "test_brier_score": 0.0177,
+          "test_brier_score": 0.1013,
           "confusion_matrix": [
             [
               3,
               0
             ],
             [
-              0,
-              7
+              2,
+              5
             ]
           ]
         }
@@ -385,25 +397,27 @@
       "metrics_summary": {
         "task": "P003_DiabetesReadmission",
         "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
-        "cv_acc_mean": 0.895,
-        "cv_acc_std": 0.0035,
-        "cv_auc_mean": 0.672,
-        "test_accuracy": 0.914,
-        "test_balanced_accuracy": 0.7845,
-        "test_precision": 0.5,
-        "test_recall": 0.582,
-        "test_f1_macro": 0.542,
-        "test_roc_auc": 0.672,
-        "test_pr_auc": 0.245,
-        "test_brier_score": 0.0812,
+        "cv_acc_mean": null,
+        "cv_acc_std": null,
+        "cv_auc_mean": null,
+        "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
+        "test_accuracy": 0.8896,
+        "test_balanced_accuracy": 0.5019,
+        "test_precision": 0.375,
+        "test_recall": 0.0047,
+        "test_specificity": 0.999,
+        "test_f1_macro": 0.4755,
+        "test_roc_auc": 0.6578,
+        "test_pr_auc": 0.2078,
+        "test_brier_score": 0.0942,
         "confusion_matrix": [
           [
-            5210,
-            38
+            5105,
+            5
           ],
           [
-            456,
-            38
+            629,
+            3
           ]
         ]
       },
@@ -411,13 +425,15 @@
         {
           "task": "P003_DiabetesReadmission",
           "model": "Dummy (Prior Prevalence)",
-          "cv_acc_mean": 0.8849,
-          "cv_acc_std": 0.0035,
-          "cv_auc_mean": 0.49,
+          "cv_acc_mean": null,
+          "cv_acc_std": null,
+          "cv_auc_mean": null,
+          "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
           "test_accuracy": 0.8899,
           "test_balanced_accuracy": 0.5,
           "test_precision": 0.0,
           "test_recall": 0.0,
+          "test_specificity": 1.0,
           "test_f1_macro": 0.4709,
           "test_roc_auc": 0.5,
           "test_pr_auc": 0.1101,
@@ -436,13 +452,15 @@
         {
           "task": "P003_DiabetesReadmission",
           "model": "Logistic Regression (L2)",
-          "cv_acc_mean": 0.8837,
-          "cv_acc_std": 0.0035,
-          "cv_auc_mean": 0.6406,
+          "cv_acc_mean": null,
+          "cv_acc_std": null,
+          "cv_auc_mean": null,
+          "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
           "test_accuracy": 0.8887,
           "test_balanced_accuracy": 0.5049,
           "test_precision": 0.3478,
           "test_recall": 0.0127,
+          "test_specificity": 0.9971,
           "test_f1_macro": 0.4827,
           "test_roc_auc": 0.6506,
           "test_pr_auc": 0.2052,
@@ -461,13 +479,15 @@
         {
           "task": "P003_DiabetesReadmission",
           "model": "Random Forest",
-          "cv_acc_mean": 0.8849,
-          "cv_acc_std": 0.0035,
-          "cv_auc_mean": 0.6443,
+          "cv_acc_mean": null,
+          "cv_acc_std": null,
+          "cv_auc_mean": null,
+          "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
           "test_accuracy": 0.8899,
           "test_balanced_accuracy": 0.5,
           "test_precision": 0.0,
           "test_recall": 0.0,
+          "test_specificity": 1.0,
           "test_f1_macro": 0.4709,
           "test_roc_auc": 0.6543,
           "test_pr_auc": 0.2027,
@@ -486,13 +506,15 @@
         {
           "task": "P003_DiabetesReadmission",
           "model": "HistGradientBoosting",
-          "cv_acc_mean": 0.8846,
-          "cv_acc_std": 0.0035,
-          "cv_auc_mean": 0.6462,
+          "cv_acc_mean": null,
+          "cv_acc_std": null,
+          "cv_auc_mean": null,
+          "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
           "test_accuracy": 0.8896,
           "test_balanced_accuracy": 0.4998,
           "test_precision": 0.0,
           "test_recall": 0.0,
+          "test_specificity": 0.9996,
           "test_f1_macro": 0.4708,
           "test_roc_auc": 0.6562,
           "test_pr_auc": 0.206,
@@ -511,13 +533,15 @@
         {
           "task": "P003_DiabetesReadmission",
           "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
-          "cv_acc_mean": 0.8846,
-          "cv_acc_std": 0.0035,
-          "cv_auc_mean": 0.6478,
+          "cv_acc_mean": null,
+          "cv_acc_std": null,
+          "cv_auc_mean": null,
+          "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
           "test_accuracy": 0.8896,
           "test_balanced_accuracy": 0.5019,
           "test_precision": 0.375,
           "test_recall": 0.0047,
+          "test_specificity": 0.999,
           "test_f1_macro": 0.4755,
           "test_roc_auc": 0.6578,
           "test_pr_auc": 0.2078,

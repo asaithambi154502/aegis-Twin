@@ -397,7 +397,7 @@ function SkeletalAnatomy({ opacity = 0.7 }: { opacity?: number }) {
 }
 
 // -------------------------------------------------------------
-// Transparent Holographic Outer Body Shell (T-Pose)
+// Transparent Holographic Outer Body Shell (Anatomical Sculpted Torso)
 // -------------------------------------------------------------
 function HumanShell({
   stress = 0,
@@ -413,7 +413,23 @@ function HumanShell({
   const wireColor = stress >= 60 ? "#ea580c" : "#38bdf8";
 
   const rr = vitals?.respRate ?? 16;
-  const breathCycle = 1 + Math.sin(Date.now() * 0.003 * (rr / 16)) * 0.022;
+  const breathCycle = 1 + Math.sin(Date.now() * 0.003 * (rr / 16)) * 0.018;
+
+  // Anatomically contoured torso profile using LatheGeometry (pelvis -> waist -> ribcage -> shoulders)
+  const torsoGeometry = useMemo(() => {
+    const pts = [
+      new THREE.Vector2(0.01, 0.08),
+      new THREE.Vector2(0.24, 0.14),  // Pelvis base
+      new THREE.Vector2(0.27, 0.28),  // Iliac crest / hips
+      new THREE.Vector2(0.22, 0.48),  // Tapered waist
+      new THREE.Vector2(0.26, 0.72),  // Lower ribcage
+      new THREE.Vector2(0.32, 0.98),  // Pectoral / upper chest
+      new THREE.Vector2(0.36, 1.18),  // Deltoid / shoulder breadth
+      new THREE.Vector2(0.16, 1.27),  // Trapezius slope to neck
+      new THREE.Vector2(0.09, 1.32),  // Neck base
+    ];
+    return new THREE.LatheGeometry(pts, 36);
+  }, []);
 
   useFrame(({ clock }) => {
     if (scanSweepRef.current) {
@@ -423,15 +439,16 @@ function HumanShell({
   });
 
   const transparentShell = (
-    <meshStandardMaterial
+    <meshPhysicalMaterial
       color={shellColor}
       emissive={shellColor}
-      emissiveIntensity={0.22}
+      emissiveIntensity={0.18}
       transparent
-      opacity={0.15}
+      opacity={0.13}
       depthWrite={false}
-      roughness={0.1}
-      metalness={0.1}
+      roughness={0.15}
+      metalness={0.05}
+      clearcoat={0.6}
     />
   );
 
@@ -440,80 +457,81 @@ function HumanShell({
       color={wireColor}
       wireframe
       transparent
-      opacity={0.2}
+      opacity={0.09}
       depthWrite={false}
     />
   );
 
   return (
     <group scale={[1, breathCycle, 1]}>
-      {/* Head & Neck */}
-      <mesh position={[0, 1.62, 0]} scale={[0.88, 1.05, 0.92]}>
-        <sphereGeometry args={[0.24, 28, 24]} />
+      {/* Anatomically Contoured Cranium, Jaw & Neck */}
+      <mesh position={[0, 1.66, 0.01]} scale={[0.78, 0.95, 0.88]}>
+        <sphereGeometry args={[0.20, 32, 24]} />
         {transparentShell}
       </mesh>
-      <mesh position={[0, 1.62, 0]} scale={[0.88, 1.05, 0.92]}>
-        <sphereGeometry args={[0.24, 28, 24]} />
-        {wireframeShell}
-      </mesh>
-      <mesh position={[0, 1.34, 0]}>
-        <cylinderGeometry args={[0.11, 0.14, 0.22, 16]} />
+      <mesh position={[0, 1.54, 0.05]} scale={[0.62, 0.65, 0.72]}>
+        <cylinderGeometry args={[0.14, 0.09, 0.16, 20]} />
         {transparentShell}
       </mesh>
-
-      {/* Thorax, Abdomen & Pelvis */}
-      <mesh position={[0, 0.92, 0.02]} scale={[1.25, 1.32, 0.78]}>
-        <sphereGeometry args={[0.38, 28, 24]} />
-        {transparentShell}
-      </mesh>
-      <mesh position={[0, 0.92, 0.02]} scale={[1.25, 1.32, 0.78]}>
-        <sphereGeometry args={[0.38, 28, 24]} />
-        {wireframeShell}
-      </mesh>
-      <mesh position={[0, 0.36, 0]} scale={[1.05, 0.85, 0.72]}>
-        <sphereGeometry args={[0.34, 24, 20]} />
+      <mesh position={[0, 1.37, 0]}>
+        <cylinderGeometry args={[0.088, 0.115, 0.22, 20]} />
         {transparentShell}
       </mesh>
 
-      {/* Outstretched Arms */}
+      {/* Sculpted Torso (flattened front-to-back for realistic human proportion) */}
+      <mesh geometry={torsoGeometry} scale={[1.05, 1.0, 0.66]}>
+        {transparentShell}
+      </mesh>
+      <mesh geometry={torsoGeometry} scale={[1.055, 1.0, 0.665]}>
+        {wireframeShell}
+      </mesh>
+
+      {/* Anatomical Relaxed A-Pose Arms */}
       {sides.map(side => (
-        <group key={`shell-arm-${side}`}>
-          <mesh position={[side * 0.62, 1.16, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.075, 0.09, 0.52, 14]} />
+        <group key={`shell-arm-${side}`} position={[side * 0.36, 1.18, 0]} rotation={[0, 0, side * -1.18]}>
+          {/* Shoulder deltoid cap */}
+          <mesh position={[0, 0, 0]}>
+            <sphereGeometry args={[0.095, 18, 14]} />
             {transparentShell}
           </mesh>
-          <mesh position={[side * 0.62, 1.16, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.075, 0.09, 0.52, 14]} />
-            {wireframeShell}
-          </mesh>
-          <mesh position={[side * 1.14, 1.16, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.055, 0.068, 0.48, 12]} />
+          {/* Upper Arm */}
+          <mesh position={[side * 0.24, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <capsuleGeometry args={[0.068, 0.34, 8, 16]} />
             {transparentShell}
           </mesh>
-          <mesh position={[side * 1.44, 1.16, 0]} scale={[1.1, 0.35, 0.8]}>
-            <boxGeometry args={[0.14, 0.05, 0.1]} />
+          {/* Forearm */}
+          <mesh position={[side * 0.68, 0, 0.02]} rotation={[0, 0, Math.PI / 2]}>
+            <capsuleGeometry args={[0.052, 0.36, 8, 16]} />
+            {transparentShell}
+          </mesh>
+          {/* Hand */}
+          <mesh position={[side * 0.96, 0, 0.03]} scale={[1.1, 0.35, 0.75]}>
+            <sphereGeometry args={[0.065, 14, 12]} />
             {transparentShell}
           </mesh>
         </group>
       ))}
 
-      {/* Standing Legs */}
+      {/* Anatomically Tapered Standing Legs */}
       {sides.map(side => (
         <group key={`shell-leg-${side}`}>
-          <mesh position={[side * 0.22, -0.32, 0]}>
-            <capsuleGeometry args={[0.125, 0.52, 8, 16]} />
+          {/* Thigh */}
+          <mesh position={[side * 0.17, -0.30, 0]} rotation={[0, 0, side * 0.04]}>
+            <capsuleGeometry args={[0.115, 0.56, 10, 18]} />
             {transparentShell}
           </mesh>
-          <mesh position={[side * 0.22, -0.32, 0]}>
-            <capsuleGeometry args={[0.125, 0.52, 8, 16]} />
+          <mesh position={[side * 0.17, -0.30, 0]} rotation={[0, 0, side * 0.04]}>
+            <capsuleGeometry args={[0.116, 0.56, 8, 14]} />
             {wireframeShell}
           </mesh>
-          <mesh position={[side * 0.22, -1.22, 0]}>
-            <capsuleGeometry args={[0.095, 0.56, 8, 16]} />
+          {/* Calf */}
+          <mesh position={[side * 0.16, -1.18, -0.01]}>
+            <capsuleGeometry args={[0.082, 0.60, 10, 18]} />
             {transparentShell}
           </mesh>
-          <mesh position={[side * 0.22, -1.78, 0.06]} scale={[1.1, 0.4, 2.0]}>
-            <boxGeometry args={[0.1, 0.09, 0.14]} />
+          {/* Foot */}
+          <mesh position={[side * 0.16, -1.78, 0.07]} scale={[0.9, 0.38, 1.85]}>
+            <sphereGeometry args={[0.075, 16, 12]} />
             {transparentShell}
           </mesh>
         </group>
@@ -1244,10 +1262,12 @@ export function VirtualPatient3D({
 // -------------------------------------------------------------
 export function OrganDamageLegend({
   damage,
+  organIndicators,
   selectedOrganKey,
   onSelectOrgan,
 }: {
   damage: OrganDamage;
+  organIndicators?: Record<string, { status: string; value: number | null; unit: string }>;
   selectedOrganKey?: string | null;
   onSelectOrgan?: (key: OrganKey) => void;
 }) {
@@ -1262,11 +1282,28 @@ export function OrganDamageLegend({
     { key: "vessels", label: "Blood Vessels (Vascular)", dmg: damage.vessels },
   ];
 
+  const statusHex = (status: string, fallbackHex: string) => {
+    if (status === "normal") return "#10b981";
+    if (status === "warning") return "#f59e0b";
+    if (status === "critical") return "#ef4444";
+    if (status === "insufficient_data") return "#64748b";
+    return fallbackHex;
+  };
+
   return (
     <div className="space-y-1.5">
       {organs.map(item => {
         const isSelected = selectedOrganKey === item.key;
-        const info = getClinicalStatus(item.dmg);
+        const ind = organIndicators?.[item.key];
+        const info = getClinicalStatus(item.dmg, false, item.key);
+        const hex = ind ? statusHex(ind.status, info.hex) : info.hex;
+        const isInsufficient = ind?.status === "insufficient_data" || (item.key === "liver" && item.dmg === 0);
+        const displayValue = isInsufficient
+          ? "No Data"
+          : ind?.value != null
+          ? `${ind.value}`
+          : `${item.dmg.toFixed(0)}%`;
+
         return (
           <button
             key={item.key}
@@ -1284,14 +1321,14 @@ export function OrganDamageLegend({
               {item.label}
             </span>
             <div className="flex items-center gap-2">
-              <div className="h-1.5 w-12 overflow-hidden rounded-full bg-slate-800">
+              <div className="h-1.5 w-10 overflow-hidden rounded-full bg-slate-800">
                 <div
                   className="h-full transition-all duration-700"
-                  style={{ width: `${Math.max(4, item.dmg)}%`, backgroundColor: info.hex }}
+                  style={{ width: isInsufficient ? "100%" : `${Math.max(8, Math.min(100, item.dmg))}%`, backgroundColor: hex }}
                 />
               </div>
-              <span className="w-9 text-right font-mono text-[9px] font-bold" style={{ color: info.hex }}>
-                {item.dmg.toFixed(0)}%
+              <span className="w-14 text-right font-mono text-[9px] font-bold" style={{ color: hex }}>
+                {displayValue}
               </span>
             </div>
           </button>
