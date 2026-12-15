@@ -2,7 +2,14 @@
   "task": "P003_DiabetesReadmission",
   "dataset": "UCI Diabetes 130-US Hospitals (1999-2008)",
   "dataset_source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008",
+  "original_encounters": 101766,
+  "filtered_encounters": 100114,
   "sample_size": 28445,
+  "unique_patients": 20000,
+  "train_encounters": 22703,
+  "test_encounters": 5742,
+  "random_seed": 42,
+  "trained_at": "2026-12-15T05:41:29.603512+00:00",
   "num_features": [
     "time_in_hospital",
     "num_lab_procedures",
@@ -22,32 +29,51 @@
     "change",
     "diabetesMed"
   ],
-  "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+  "selection_criterion": "3-fold StratifiedGroupKFold CV PR-AUC on training split; threshold tuned on training OOF only (min_spec >= 0.60)",
+  "decision_threshold": 0.51,
+  "best_model": "Hybrid HGB (Balanced) + L2-LR (Balanced)",
   "artifact_path": "engine/models/p003_diabetes_pipeline.joblib",
   "metrics_summary": {
     "task": "P003_DiabetesReadmission",
-    "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
-    "cv_acc_mean": null,
-    "cv_acc_std": null,
-    "cv_auc_mean": null,
-    "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
-    "test_accuracy": 0.8896,
-    "test_balanced_accuracy": 0.5019,
-    "test_precision": 0.375,
-    "test_recall": 0.0047,
-    "test_specificity": 0.999,
-    "test_f1_macro": 0.4755,
-    "test_roc_auc": 0.6578,
-    "test_pr_auc": 0.2078,
-    "test_brier_score": 0.0942,
+    "model": "Hybrid HGB (Balanced) + L2-LR (Balanced)",
+    "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+    "cv_auc_mean": 0.6252,
+    "cv_auc_std": 0.0078,
+    "cv_pr_auc_mean": 0.1815,
+    "decision_threshold": 0.51,
+    "default_threshold_metrics": {
+      "accuracy": 0.6463,
+      "recall": 0.5427,
+      "specificity": 0.6591,
+      "confusion_matrix": [
+        [
+          3368,
+          1742
+        ],
+        [
+          289,
+          343
+        ]
+      ]
+    },
+    "test_accuracy": 0.6728,
+    "test_balanced_accuracy": 0.6033,
+    "test_precision": 0.1713,
+    "test_recall": 0.5142,
+    "test_specificity": 0.6924,
+    "test_f1_pos": 0.257,
+    "test_f1_macro": 0.5236,
+    "test_roc_auc": 0.6545,
+    "test_pr_auc": 0.2055,
+    "test_brier_score": 0.23,
     "confusion_matrix": [
       [
-        5105,
-        5
+        3538,
+        1572
       ],
       [
-        629,
-        3
+        307,
+        325
       ]
     ]
   },
@@ -55,15 +81,32 @@
     {
       "task": "P003_DiabetesReadmission",
       "model": "Dummy (Prior Prevalence)",
-      "cv_acc_mean": null,
-      "cv_acc_std": null,
-      "cv_auc_mean": null,
-      "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.5,
+      "cv_auc_std": 0.0,
+      "cv_pr_auc_mean": 0.11,
+      "decision_threshold": 0.5,
+      "default_threshold_metrics": {
+        "accuracy": 0.8899,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": [
+          [
+            5110,
+            0
+          ],
+          [
+            632,
+            0
+          ]
+        ]
+      },
       "test_accuracy": 0.8899,
       "test_balanced_accuracy": 0.5,
       "test_precision": 0.0,
       "test_recall": 0.0,
       "test_specificity": 1.0,
+      "test_f1_pos": 0.0,
       "test_f1_macro": 0.4709,
       "test_roc_auc": 0.5,
       "test_pr_auc": 0.1101,
@@ -81,109 +124,265 @@
     },
     {
       "task": "P003_DiabetesReadmission",
-      "model": "Logistic Regression (L2)",
-      "cv_acc_mean": null,
-      "cv_acc_std": null,
-      "cv_auc_mean": null,
-      "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
-      "test_accuracy": 0.8887,
-      "test_balanced_accuracy": 0.5049,
-      "test_precision": 0.3478,
-      "test_recall": 0.0127,
-      "test_specificity": 0.9971,
-      "test_f1_macro": 0.4827,
-      "test_roc_auc": 0.6506,
-      "test_pr_auc": 0.2052,
-      "test_brier_score": 0.0945,
+      "model": "Logistic Regression (L2, Balanced)",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6212,
+      "cv_auc_std": 0.0063,
+      "cv_pr_auc_mean": 0.1772,
+      "decision_threshold": 0.51,
+      "default_threshold_metrics": {
+        "accuracy": 0.6465,
+        "recall": 0.5585,
+        "specificity": 0.6573,
+        "confusion_matrix": [
+          [
+            3359,
+            1751
+          ],
+          [
+            279,
+            353
+          ]
+        ]
+      },
+      "test_accuracy": 0.6717,
+      "test_balanced_accuracy": 0.5972,
+      "test_precision": 0.168,
+      "test_recall": 0.5016,
+      "test_specificity": 0.6928,
+      "test_f1_pos": 0.2517,
+      "test_f1_macro": 0.5207,
+      "test_roc_auc": 0.6515,
+      "test_pr_auc": 0.2053,
+      "test_brier_score": 0.2359,
       "confusion_matrix": [
         [
-          5095,
-          15
+          3540,
+          1570
         ],
         [
-          624,
-          8
+          315,
+          317
         ]
       ]
     },
     {
       "task": "P003_DiabetesReadmission",
-      "model": "Random Forest",
-      "cv_acc_mean": null,
-      "cv_acc_std": null,
-      "cv_auc_mean": null,
-      "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
-      "test_accuracy": 0.8899,
-      "test_balanced_accuracy": 0.5,
-      "test_precision": 0.0,
-      "test_recall": 0.0,
-      "test_specificity": 1.0,
-      "test_f1_macro": 0.4709,
-      "test_roc_auc": 0.6543,
-      "test_pr_auc": 0.2027,
-      "test_brier_score": 0.0953,
+      "model": "Balanced Random Forest",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6261,
+      "cv_auc_std": 0.0062,
+      "cv_pr_auc_mean": 0.1752,
+      "decision_threshold": 0.52,
+      "default_threshold_metrics": {
+        "accuracy": 0.6383,
+        "recall": 0.5791,
+        "specificity": 0.6456,
+        "confusion_matrix": [
+          [
+            3299,
+            1811
+          ],
+          [
+            266,
+            366
+          ]
+        ]
+      },
+      "test_accuracy": 0.7013,
+      "test_balanced_accuracy": 0.5958,
+      "test_precision": 0.1748,
+      "test_recall": 0.4604,
+      "test_specificity": 0.7311,
+      "test_f1_pos": 0.2534,
+      "test_f1_macro": 0.5333,
+      "test_roc_auc": 0.6525,
+      "test_pr_auc": 0.1889,
+      "test_brier_score": 0.2295,
       "confusion_matrix": [
         [
-          5110,
-          0
+          3736,
+          1374
         ],
         [
-          632,
-          0
+          341,
+          291
         ]
       ]
     },
     {
       "task": "P003_DiabetesReadmission",
-      "model": "HistGradientBoosting",
-      "cv_acc_mean": null,
-      "cv_acc_std": null,
-      "cv_auc_mean": null,
-      "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
-      "test_accuracy": 0.8896,
-      "test_balanced_accuracy": 0.4998,
-      "test_precision": 0.0,
-      "test_recall": 0.0,
-      "test_specificity": 0.9996,
-      "test_f1_macro": 0.4708,
-      "test_roc_auc": 0.6562,
-      "test_pr_auc": 0.206,
-      "test_brier_score": 0.0942,
+      "model": "SMOTE + L2-Logistic Regression",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6105,
+      "cv_auc_std": 0.0114,
+      "cv_pr_auc_mean": 0.1733,
+      "decision_threshold": 0.54,
+      "default_threshold_metrics": {
+        "accuracy": 0.6041,
+        "recall": 0.5997,
+        "specificity": 0.6047,
+        "confusion_matrix": [
+          [
+            3090,
+            2020
+          ],
+          [
+            253,
+            379
+          ]
+        ]
+      },
+      "test_accuracy": 0.7069,
+      "test_balanced_accuracy": 0.5989,
+      "test_precision": 0.1782,
+      "test_recall": 0.4604,
+      "test_specificity": 0.7374,
+      "test_f1_pos": 0.257,
+      "test_f1_macro": 0.5372,
+      "test_roc_auc": 0.644,
+      "test_pr_auc": 0.2023,
+      "test_brier_score": 0.2356,
       "confusion_matrix": [
         [
-          5108,
-          2
+          3768,
+          1342
         ],
         [
-          632,
-          0
+          341,
+          291
         ]
       ]
     },
     {
       "task": "P003_DiabetesReadmission",
-      "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
-      "cv_acc_mean": null,
-      "cv_acc_std": null,
-      "cv_auc_mean": null,
-      "cv_note": "GroupShuffleSplit 80/20 holdout only; no K-fold CV executed.",
-      "test_accuracy": 0.8896,
-      "test_balanced_accuracy": 0.5019,
-      "test_precision": 0.375,
-      "test_recall": 0.0047,
-      "test_specificity": 0.999,
-      "test_f1_macro": 0.4755,
-      "test_roc_auc": 0.6578,
-      "test_pr_auc": 0.2078,
-      "test_brier_score": 0.0942,
+      "model": "HistGradientBoosting (Balanced)",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6196,
+      "cv_auc_std": 0.0067,
+      "cv_pr_auc_mean": 0.1778,
+      "decision_threshold": 0.52,
+      "default_threshold_metrics": {
+        "accuracy": 0.6378,
+        "recall": 0.5617,
+        "specificity": 0.6472,
+        "confusion_matrix": [
+          [
+            3307,
+            1803
+          ],
+          [
+            277,
+            355
+          ]
+        ]
+      },
+      "test_accuracy": 0.6855,
+      "test_balanced_accuracy": 0.6,
+      "test_precision": 0.1728,
+      "test_recall": 0.4905,
+      "test_specificity": 0.7096,
+      "test_f1_pos": 0.2556,
+      "test_f1_macro": 0.5281,
+      "test_roc_auc": 0.6489,
+      "test_pr_auc": 0.2021,
+      "test_brier_score": 0.2263,
       "confusion_matrix": [
         [
-          5105,
-          5
+          3626,
+          1484
         ],
         [
-          629,
-          3
+          322,
+          310
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "XGBoost (Cost-Sensitive)",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6174,
+      "cv_auc_std": 0.0066,
+      "cv_pr_auc_mean": 0.1742,
+      "decision_threshold": 0.5,
+      "default_threshold_metrics": {
+        "accuracy": 0.6381,
+        "recall": 0.5601,
+        "specificity": 0.6477,
+        "confusion_matrix": [
+          [
+            3310,
+            1800
+          ],
+          [
+            278,
+            354
+          ]
+        ]
+      },
+      "test_accuracy": 0.6381,
+      "test_balanced_accuracy": 0.6039,
+      "test_precision": 0.1643,
+      "test_recall": 0.5601,
+      "test_specificity": 0.6477,
+      "test_f1_pos": 0.2541,
+      "test_f1_macro": 0.5076,
+      "test_roc_auc": 0.6479,
+      "test_pr_auc": 0.1965,
+      "test_brier_score": 0.2278,
+      "confusion_matrix": [
+        [
+          3310,
+          1800
+        ],
+        [
+          278,
+          354
+        ]
+      ]
+    },
+    {
+      "task": "P003_DiabetesReadmission",
+      "model": "Hybrid HGB (Balanced) + L2-LR (Balanced)",
+      "cv_method": "3-fold StratifiedGroupKFold on training split (N=22,703, zero patient overlap)",
+      "cv_auc_mean": 0.6252,
+      "cv_auc_std": 0.0078,
+      "cv_pr_auc_mean": 0.1815,
+      "decision_threshold": 0.51,
+      "default_threshold_metrics": {
+        "accuracy": 0.6463,
+        "recall": 0.5427,
+        "specificity": 0.6591,
+        "confusion_matrix": [
+          [
+            3368,
+            1742
+          ],
+          [
+            289,
+            343
+          ]
+        ]
+      },
+      "test_accuracy": 0.6728,
+      "test_balanced_accuracy": 0.6033,
+      "test_precision": 0.1713,
+      "test_recall": 0.5142,
+      "test_specificity": 0.6924,
+      "test_f1_pos": 0.257,
+      "test_f1_macro": 0.5236,
+      "test_roc_auc": 0.6545,
+      "test_pr_auc": 0.2055,
+      "test_brier_score": 0.23,
+      "confusion_matrix": [
+        [
+          3538,
+          1572
+        ],
+        [
+          307,
+          325
         ]
       ]
     }

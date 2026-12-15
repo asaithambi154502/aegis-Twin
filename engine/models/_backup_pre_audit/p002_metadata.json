@@ -1,0 +1,179 @@
+{
+  "task": "P002_RespiratorySeverity",
+  "dataset": "Mendeley COVID-19 Clinical Severity dataset (DOI: 10.17632/cy8b8kvfdf.2)",
+  "dataset_source": "https://data.mendeley.com/datasets/cy8b8kvfdf/2",
+  "sample_size": 50,
+  "features": [
+    "age",
+    "gender",
+    "heart_rate",
+    "resp_rate",
+    "spo2",
+    "systolic",
+    "diastolic",
+    "bmi",
+    "red_cells",
+    "hemoglobin",
+    "hematocrit",
+    "neutrophil",
+    "leukocyte",
+    "lymphocyte",
+    "platelets",
+    "urea",
+    "creatinine"
+  ],
+  "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+  "artifact_path": "engine/models/p002_respiratory_pipeline.joblib",
+  "metrics_summary": {
+    "task": "P002_RespiratorySeverity",
+    "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+    "cv_acc_mean": 0.8,
+    "cv_acc_std": 0.0612,
+    "cv_auc_mean": 0.8767,
+    "test_accuracy": 1.0,
+    "test_balanced_accuracy": 1.0,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_f1_macro": 1.0,
+    "test_roc_auc": 1.0,
+    "test_pr_auc": 1.0,
+    "test_brier_score": 0.0177,
+    "confusion_matrix": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        7
+      ]
+    ]
+  },
+  "results": [
+    {
+      "task": "P002_RespiratorySeverity",
+      "model": "Dummy (Most Frequent)",
+      "cv_acc_mean": 0.65,
+      "cv_acc_std": 0.05,
+      "cv_auc_mean": 0.5,
+      "test_accuracy": 0.7,
+      "test_balanced_accuracy": 0.5,
+      "test_precision": 0.7,
+      "test_recall": 1.0,
+      "test_f1_macro": 0.4118,
+      "test_roc_auc": 0.5,
+      "test_pr_auc": 0.7,
+      "test_brier_score": 0.3,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "task": "P002_RespiratorySeverity",
+      "model": "Logistic Regression (L2)",
+      "cv_acc_mean": 0.725,
+      "cv_acc_std": 0.1458,
+      "cv_auc_mean": 0.78,
+      "test_accuracy": 1.0,
+      "test_balanced_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_brier_score": 0.0549,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "task": "P002_RespiratorySeverity",
+      "model": "Random Forest",
+      "cv_acc_mean": 0.8,
+      "cv_acc_std": 0.1,
+      "cv_auc_mean": 0.88,
+      "test_accuracy": 0.9,
+      "test_balanced_accuracy": 0.8333,
+      "test_precision": 0.875,
+      "test_recall": 1.0,
+      "test_f1_macro": 0.8667,
+      "test_roc_auc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_brier_score": 0.0732,
+      "confusion_matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "task": "P002_RespiratorySeverity",
+      "model": "HistGradientBoosting",
+      "cv_acc_mean": 0.8,
+      "cv_acc_std": 0.0612,
+      "cv_auc_mean": 0.9133,
+      "test_accuracy": 1.0,
+      "test_balanced_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_brier_score": 0.0023,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "task": "P002_RespiratorySeverity",
+      "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "cv_acc_mean": 0.8,
+      "cv_acc_std": 0.0612,
+      "cv_auc_mean": 0.8767,
+      "test_accuracy": 1.0,
+      "test_balanced_accuracy": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 1.0,
+      "test_f1_macro": 1.0,
+      "test_roc_auc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_brier_score": 0.0177,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    }
+  ]
+}

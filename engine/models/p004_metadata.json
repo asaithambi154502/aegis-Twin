@@ -4,8 +4,10 @@
   "dataset_source": "https://vitaldb.net (Seoul National University Hospital)",
   "sample_size": 7793,
   "num_patients": 20,
-  "train_samples": 5884,
-  "test_samples": 1909,
+  "train_samples": 6081,
+  "test_samples": 1712,
+  "random_seed": 42,
+  "trained_at": "2026-12-15T05:43:56.544806+00:00",
   "features": [
     "hr",
     "sbp",
@@ -16,23 +18,34 @@
     "pulse_pressure",
     "shock_index"
   ],
-  "best_model": "Logistic Regression (Balanced)",
-  "calibration": "Sigmoid Platt Scaling",
-  "artifact_path": "models/p004_hypotension_pipeline.joblib",
+  "vital_signs_only": true,
+  "research_only": true,
+  "selection_criterion": "5-fold StratifiedGroupKFold CV ROC-AUC on training split",
+  "best_model": "Extra Trees (Balanced)",
+  "calibration": "Sigmoid Platt Scaling (cv=3 on X_train)",
+  "artifact_path": "engine/models/p004_hypotension_pipeline.joblib",
   "metrics_summary": {
-    "test_accuracy": 0.92875851231011,
-    "test_balanced_accuracy": 0.8522215617802213,
-    "test_roc_auc": 0.8568634371052828,
-    "test_pr_auc": 0.7451312944957117,
-    "test_brier_score": 0.09359007329092862,
+    "task": "P004_HypotensionRisk",
+    "model": "Extra Trees (Balanced) (Calibrated)",
+    "cv_auc_mean": 0.7933,
+    "cv_pr_auc_mean": 0.6227,
+    "test_accuracy": 0.9159,
+    "test_balanced_accuracy": 0.6316,
+    "test_precision": 0.2051,
+    "test_recall": 0.32,
+    "test_specificity": 0.9432,
+    "test_f1": 0.25,
+    "test_roc_auc": 0.6728,
+    "test_pr_auc": 0.2872,
+    "test_brier_score": 0.082,
     "confusion_matrix": [
       [
-        1521,
-        44
+        1544,
+        93
       ],
       [
-        92,
-        252
+        51,
+        24
       ]
     ]
   },
@@ -41,56 +54,126 @@
       "task": "P004_HypotensionRisk",
       "model": "Dummy (Most Frequent)",
       "cv_auc_mean": 0.5,
-      "test_accuracy": 0.819800942902043,
+      "cv_pr_auc_mean": 0.1369,
+      "test_accuracy": 0.9562,
       "test_balanced_accuracy": 0.5,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_specificity": 1.0,
       "test_f1": 0.0,
       "test_roc_auc": 0.5,
-      "test_pr_auc": 0.18019905709795705,
-      "test_brier_score": 0.18019905709795705
+      "test_pr_auc": 0.0438,
+      "test_brier_score": 0.0438,
+      "confusion_matrix": [
+        [
+          1637,
+          0
+        ],
+        [
+          75,
+          0
+        ]
+      ]
     },
     {
       "task": "P004_HypotensionRisk",
       "model": "Logistic Regression (Balanced)",
-      "cv_auc_mean": 0.9351110212669344,
-      "test_accuracy": 0.6998428496595076,
-      "test_balanced_accuracy": 0.7511609332045472,
-      "test_f1": 0.4995633187772926,
-      "test_roc_auc": 0.8568634371052828,
-      "test_pr_auc": 0.7451312944957117,
-      "test_brier_score": 0.20058188395409382
+      "cv_auc_mean": 0.781,
+      "cv_pr_auc_mean": 0.5496,
+      "test_accuracy": 0.8283,
+      "test_balanced_accuracy": 0.5858,
+      "test_precision": 0.0899,
+      "test_recall": 0.32,
+      "test_specificity": 0.8516,
+      "test_f1": 0.1404,
+      "test_roc_auc": 0.6703,
+      "test_pr_auc": 0.082,
+      "test_brier_score": 0.1213,
+      "confusion_matrix": [
+        [
+          1394,
+          243
+        ],
+        [
+          51,
+          24
+        ]
+      ]
     },
     {
       "task": "P004_HypotensionRisk",
       "model": "Random Forest (Balanced)",
-      "cv_auc_mean": 0.9951579984669492,
-      "test_accuracy": 0.9046621267679413,
-      "test_balanced_accuracy": 0.8465970725908314,
-      "test_f1": 0.7407407407407407,
-      "test_roc_auc": 0.8408314139237685,
-      "test_pr_auc": 0.792302228515819,
-      "test_brier_score": 0.1032418176793108
+      "cv_auc_mean": 0.7771,
+      "cv_pr_auc_mean": 0.625,
+      "test_accuracy": 0.8914,
+      "test_balanced_accuracy": 0.6188,
+      "test_precision": 0.1509,
+      "test_recall": 0.32,
+      "test_specificity": 0.9175,
+      "test_f1": 0.2051,
+      "test_roc_auc": 0.7045,
+      "test_pr_auc": 0.0975,
+      "test_brier_score": 0.101,
+      "confusion_matrix": [
+        [
+          1502,
+          135
+        ],
+        [
+          51,
+          24
+        ]
+      ]
     },
     {
       "task": "P004_HypotensionRisk",
       "model": "Extra Trees (Balanced)",
-      "cv_auc_mean": 0.9578926733691097,
-      "test_accuracy": 0.927187008905186,
-      "test_balanced_accuracy": 0.8694070881937737,
-      "test_f1": 0.794074074074074,
-      "test_roc_auc": 0.8359294895608886,
-      "test_pr_auc": 0.806936601517661,
-      "test_brier_score": 0.13010074960749546
+      "cv_auc_mean": 0.7933,
+      "cv_pr_auc_mean": 0.6227,
+      "test_accuracy": 0.7331,
+      "test_balanced_accuracy": 0.536,
+      "test_precision": 0.0558,
+      "test_recall": 0.32,
+      "test_specificity": 0.752,
+      "test_f1": 0.095,
+      "test_roc_auc": 0.6836,
+      "test_pr_auc": 0.2819,
+      "test_brier_score": 0.1511,
+      "confusion_matrix": [
+        [
+          1231,
+          406
+        ],
+        [
+          51,
+          24
+        ]
+      ]
     },
     {
       "task": "P004_HypotensionRisk",
-      "model": "XGBoost",
-      "cv_auc_mean": 0.9974766529940083,
-      "test_accuracy": 0.8528025144054479,
-      "test_balanced_accuracy": 0.8161016791737871,
-      "test_f1": 0.6500622665006227,
-      "test_roc_auc": 0.8384881863437104,
-      "test_pr_auc": 0.8070554458891606,
-      "test_brier_score": 0.09876133546012232
+      "model": "HistGradientBoosting (Balanced)",
+      "cv_auc_mean": 0.7784,
+      "cv_pr_auc_mean": 0.6009,
+      "test_accuracy": 0.8616,
+      "test_balanced_accuracy": 0.6032,
+      "test_precision": 0.1143,
+      "test_recall": 0.32,
+      "test_specificity": 0.8864,
+      "test_f1": 0.1684,
+      "test_roc_auc": 0.7692,
+      "test_pr_auc": 0.3005,
+      "test_brier_score": 0.1202,
+      "confusion_matrix": [
+        [
+          1451,
+          186
+        ],
+        [
+          51,
+          24
+        ]
+      ]
     }
   ]
 }

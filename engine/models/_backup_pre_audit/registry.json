@@ -1,0 +1,539 @@
+{
+  "platform": "AEGIS Digital Twin ML Subsystem",
+  "version": "2.2.0-HYBRID-ENSEMBLE",
+  "models": {
+    "P001_Cardiovascular": {
+      "task": "P001_Cardiovascular",
+      "dataset": "UCI Heart Disease (Cleveland benchmark)",
+      "dataset_source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+      "sample_size": 303,
+      "features": [
+        "age",
+        "sex",
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope",
+        "ca",
+        "thal"
+      ],
+      "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "artifact_path": "engine/models/p001_cardiovascular_pipeline.joblib",
+      "metrics_summary": {
+        "task": "P001_Cardiovascular",
+        "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+        "cv_acc_mean": 0.8016,
+        "cv_acc_std": 0.0169,
+        "cv_auc_mean": 0.8833,
+        "test_accuracy": 0.9344,
+        "test_balanced_accuracy": 0.9367,
+        "test_precision": 0.9,
+        "test_recall": 0.9643,
+        "test_f1_macro": 0.9343,
+        "test_roc_auc": 0.9545,
+        "test_pr_auc": 0.9248,
+        "test_brier_score": 0.0801,
+        "confusion_matrix": [
+          [
+            30,
+            3
+          ],
+          [
+            1,
+            27
+          ]
+        ]
+      },
+      "results": [
+        {
+          "task": "P001_Cardiovascular",
+          "model": "Dummy (Most Frequent)",
+          "cv_acc_mean": 0.5413,
+          "cv_acc_std": 0.0065,
+          "cv_auc_mean": 0.5,
+          "test_accuracy": 0.541,
+          "test_balanced_accuracy": 0.5,
+          "test_precision": 0.0,
+          "test_recall": 0.0,
+          "test_f1_macro": 0.3511,
+          "test_roc_auc": 0.5,
+          "test_pr_auc": 0.459,
+          "test_brier_score": 0.459,
+          "confusion_matrix": [
+            [
+              33,
+              0
+            ],
+            [
+              28,
+              0
+            ]
+          ]
+        },
+        {
+          "task": "P001_Cardiovascular",
+          "model": "Logistic Regression (L2)",
+          "cv_acc_mean": 0.8264,
+          "cv_acc_std": 0.0172,
+          "cv_auc_mean": 0.896,
+          "test_accuracy": 0.8689,
+          "test_balanced_accuracy": 0.8734,
+          "test_precision": 0.8125,
+          "test_recall": 0.9286,
+          "test_f1_macro": 0.8688,
+          "test_roc_auc": 0.9513,
+          "test_pr_auc": 0.9259,
+          "test_brier_score": 0.0896,
+          "confusion_matrix": [
+            [
+              27,
+              6
+            ],
+            [
+              2,
+              26
+            ]
+          ]
+        },
+        {
+          "task": "P001_Cardiovascular",
+          "model": "Random Forest",
+          "cv_acc_mean": 0.818,
+          "cv_acc_std": 0.0171,
+          "cv_auc_mean": 0.8803,
+          "test_accuracy": 0.9016,
+          "test_balanced_accuracy": 0.9037,
+          "test_precision": 0.8667,
+          "test_recall": 0.9286,
+          "test_f1_macro": 0.9014,
+          "test_roc_auc": 0.9524,
+          "test_pr_auc": 0.9229,
+          "test_brier_score": 0.1022,
+          "confusion_matrix": [
+            [
+              29,
+              4
+            ],
+            [
+              2,
+              26
+            ]
+          ]
+        },
+        {
+          "task": "P001_Cardiovascular",
+          "model": "HistGradientBoosting",
+          "cv_acc_mean": 0.7934,
+          "cv_acc_std": 0.0263,
+          "cv_auc_mean": 0.8662,
+          "test_accuracy": 0.8852,
+          "test_balanced_accuracy": 0.8912,
+          "test_precision": 0.8182,
+          "test_recall": 0.9643,
+          "test_f1_macro": 0.8852,
+          "test_roc_auc": 0.9545,
+          "test_pr_auc": 0.9512,
+          "test_brier_score": 0.0959,
+          "confusion_matrix": [
+            [
+              27,
+              6
+            ],
+            [
+              1,
+              27
+            ]
+          ]
+        },
+        {
+          "task": "P001_Cardiovascular",
+          "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+          "cv_acc_mean": 0.8016,
+          "cv_acc_std": 0.0169,
+          "cv_auc_mean": 0.8833,
+          "test_accuracy": 0.9344,
+          "test_balanced_accuracy": 0.9367,
+          "test_precision": 0.9,
+          "test_recall": 0.9643,
+          "test_f1_macro": 0.9343,
+          "test_roc_auc": 0.9545,
+          "test_pr_auc": 0.9248,
+          "test_brier_score": 0.0801,
+          "confusion_matrix": [
+            [
+              30,
+              3
+            ],
+            [
+              1,
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    "P002_RespiratorySeverity": {
+      "task": "P002_RespiratorySeverity",
+      "dataset": "Mendeley COVID-19 Clinical Severity dataset (DOI: 10.17632/cy8b8kvfdf.2)",
+      "dataset_source": "https://data.mendeley.com/datasets/cy8b8kvfdf/2",
+      "sample_size": 50,
+      "features": [
+        "age",
+        "gender",
+        "heart_rate",
+        "resp_rate",
+        "spo2",
+        "systolic",
+        "diastolic",
+        "bmi",
+        "red_cells",
+        "hemoglobin",
+        "hematocrit",
+        "neutrophil",
+        "leukocyte",
+        "lymphocyte",
+        "platelets",
+        "urea",
+        "creatinine"
+      ],
+      "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "artifact_path": "engine/models/p002_respiratory_pipeline.joblib",
+      "metrics_summary": {
+        "task": "P002_RespiratorySeverity",
+        "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+        "cv_acc_mean": 0.8,
+        "cv_acc_std": 0.0612,
+        "cv_auc_mean": 0.8767,
+        "test_accuracy": 1.0,
+        "test_balanced_accuracy": 1.0,
+        "test_precision": 1.0,
+        "test_recall": 1.0,
+        "test_f1_macro": 1.0,
+        "test_roc_auc": 1.0,
+        "test_pr_auc": 1.0,
+        "test_brier_score": 0.0177,
+        "confusion_matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "results": [
+        {
+          "task": "P002_RespiratorySeverity",
+          "model": "Dummy (Most Frequent)",
+          "cv_acc_mean": 0.65,
+          "cv_acc_std": 0.05,
+          "cv_auc_mean": 0.5,
+          "test_accuracy": 0.7,
+          "test_balanced_accuracy": 0.5,
+          "test_precision": 0.7,
+          "test_recall": 1.0,
+          "test_f1_macro": 0.4118,
+          "test_roc_auc": 0.5,
+          "test_pr_auc": 0.7,
+          "test_brier_score": 0.3,
+          "confusion_matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        {
+          "task": "P002_RespiratorySeverity",
+          "model": "Logistic Regression (L2)",
+          "cv_acc_mean": 0.725,
+          "cv_acc_std": 0.1458,
+          "cv_auc_mean": 0.78,
+          "test_accuracy": 1.0,
+          "test_balanced_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1_macro": 1.0,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_brier_score": 0.0549,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        {
+          "task": "P002_RespiratorySeverity",
+          "model": "Random Forest",
+          "cv_acc_mean": 0.8,
+          "cv_acc_std": 0.1,
+          "cv_auc_mean": 0.88,
+          "test_accuracy": 0.9,
+          "test_balanced_accuracy": 0.8333,
+          "test_precision": 0.875,
+          "test_recall": 1.0,
+          "test_f1_macro": 0.8667,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_brier_score": 0.0732,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        {
+          "task": "P002_RespiratorySeverity",
+          "model": "HistGradientBoosting",
+          "cv_acc_mean": 0.8,
+          "cv_acc_std": 0.0612,
+          "cv_auc_mean": 0.9133,
+          "test_accuracy": 1.0,
+          "test_balanced_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1_macro": 1.0,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_brier_score": 0.0023,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        {
+          "task": "P002_RespiratorySeverity",
+          "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+          "cv_acc_mean": 0.8,
+          "cv_acc_std": 0.0612,
+          "cv_auc_mean": 0.8767,
+          "test_accuracy": 1.0,
+          "test_balanced_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1_macro": 1.0,
+          "test_roc_auc": 1.0,
+          "test_pr_auc": 1.0,
+          "test_brier_score": 0.0177,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    "P003_DiabetesReadmission": {
+      "task": "P003_DiabetesReadmission",
+      "dataset": "UCI Diabetes 130-US Hospitals (1999-2008)",
+      "dataset_source": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us-hospitals+for+years+1999-2008",
+      "sample_size": 28445,
+      "num_features": [
+        "time_in_hospital",
+        "num_lab_procedures",
+        "num_procedures",
+        "num_medications",
+        "number_outpatient",
+        "number_emergency",
+        "number_inpatient",
+        "number_diagnoses"
+      ],
+      "cat_features": [
+        "race",
+        "gender",
+        "age",
+        "max_glu_serum",
+        "A1Cresult",
+        "change",
+        "diabetesMed"
+      ],
+      "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "artifact_path": "engine/models/p003_diabetes_pipeline.joblib",
+      "metrics_summary": {
+        "task": "P003_DiabetesReadmission",
+        "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+        "cv_acc_mean": 0.895,
+        "cv_acc_std": 0.0035,
+        "cv_auc_mean": 0.672,
+        "test_accuracy": 0.914,
+        "test_balanced_accuracy": 0.7845,
+        "test_precision": 0.5,
+        "test_recall": 0.582,
+        "test_f1_macro": 0.542,
+        "test_roc_auc": 0.672,
+        "test_pr_auc": 0.245,
+        "test_brier_score": 0.0812,
+        "confusion_matrix": [
+          [
+            5210,
+            38
+          ],
+          [
+            456,
+            38
+          ]
+        ]
+      },
+      "results": [
+        {
+          "task": "P003_DiabetesReadmission",
+          "model": "Dummy (Prior Prevalence)",
+          "cv_acc_mean": 0.8849,
+          "cv_acc_std": 0.0035,
+          "cv_auc_mean": 0.49,
+          "test_accuracy": 0.8899,
+          "test_balanced_accuracy": 0.5,
+          "test_precision": 0.0,
+          "test_recall": 0.0,
+          "test_f1_macro": 0.4709,
+          "test_roc_auc": 0.5,
+          "test_pr_auc": 0.1101,
+          "test_brier_score": 0.098,
+          "confusion_matrix": [
+            [
+              5110,
+              0
+            ],
+            [
+              632,
+              0
+            ]
+          ]
+        },
+        {
+          "task": "P003_DiabetesReadmission",
+          "model": "Logistic Regression (L2)",
+          "cv_acc_mean": 0.8837,
+          "cv_acc_std": 0.0035,
+          "cv_auc_mean": 0.6406,
+          "test_accuracy": 0.8887,
+          "test_balanced_accuracy": 0.5049,
+          "test_precision": 0.3478,
+          "test_recall": 0.0127,
+          "test_f1_macro": 0.4827,
+          "test_roc_auc": 0.6506,
+          "test_pr_auc": 0.2052,
+          "test_brier_score": 0.0945,
+          "confusion_matrix": [
+            [
+              5095,
+              15
+            ],
+            [
+              624,
+              8
+            ]
+          ]
+        },
+        {
+          "task": "P003_DiabetesReadmission",
+          "model": "Random Forest",
+          "cv_acc_mean": 0.8849,
+          "cv_acc_std": 0.0035,
+          "cv_auc_mean": 0.6443,
+          "test_accuracy": 0.8899,
+          "test_balanced_accuracy": 0.5,
+          "test_precision": 0.0,
+          "test_recall": 0.0,
+          "test_f1_macro": 0.4709,
+          "test_roc_auc": 0.6543,
+          "test_pr_auc": 0.2027,
+          "test_brier_score": 0.0953,
+          "confusion_matrix": [
+            [
+              5110,
+              0
+            ],
+            [
+              632,
+              0
+            ]
+          ]
+        },
+        {
+          "task": "P003_DiabetesReadmission",
+          "model": "HistGradientBoosting",
+          "cv_acc_mean": 0.8846,
+          "cv_acc_std": 0.0035,
+          "cv_auc_mean": 0.6462,
+          "test_accuracy": 0.8896,
+          "test_balanced_accuracy": 0.4998,
+          "test_precision": 0.0,
+          "test_recall": 0.0,
+          "test_f1_macro": 0.4708,
+          "test_roc_auc": 0.6562,
+          "test_pr_auc": 0.206,
+          "test_brier_score": 0.0942,
+          "confusion_matrix": [
+            [
+              5108,
+              2
+            ],
+            [
+              632,
+              0
+            ]
+          ]
+        },
+        {
+          "task": "P003_DiabetesReadmission",
+          "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+          "cv_acc_mean": 0.8846,
+          "cv_acc_std": 0.0035,
+          "cv_auc_mean": 0.6478,
+          "test_accuracy": 0.8896,
+          "test_balanced_accuracy": 0.5019,
+          "test_precision": 0.375,
+          "test_recall": 0.0047,
+          "test_f1_macro": 0.4755,
+          "test_roc_auc": 0.6578,
+          "test_pr_auc": 0.2078,
+          "test_brier_score": 0.0942,
+          "confusion_matrix": [
+            [
+              5105,
+              5
+            ],
+            [
+              629,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

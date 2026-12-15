@@ -1,0 +1,175 @@
+{
+  "task": "P001_Cardiovascular",
+  "dataset": "UCI Heart Disease (Cleveland benchmark)",
+  "dataset_source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "sample_size": 303,
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "best_model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+  "artifact_path": "engine/models/p001_cardiovascular_pipeline.joblib",
+  "metrics_summary": {
+    "task": "P001_Cardiovascular",
+    "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+    "cv_acc_mean": 0.8016,
+    "cv_acc_std": 0.0169,
+    "cv_auc_mean": 0.8833,
+    "test_accuracy": 0.9344,
+    "test_balanced_accuracy": 0.9367,
+    "test_precision": 0.9,
+    "test_recall": 0.9643,
+    "test_f1_macro": 0.9343,
+    "test_roc_auc": 0.9545,
+    "test_pr_auc": 0.9248,
+    "test_brier_score": 0.0801,
+    "confusion_matrix": [
+      [
+        30,
+        3
+      ],
+      [
+        1,
+        27
+      ]
+    ]
+  },
+  "results": [
+    {
+      "task": "P001_Cardiovascular",
+      "model": "Dummy (Most Frequent)",
+      "cv_acc_mean": 0.5413,
+      "cv_acc_std": 0.0065,
+      "cv_auc_mean": 0.5,
+      "test_accuracy": 0.541,
+      "test_balanced_accuracy": 0.5,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1_macro": 0.3511,
+      "test_roc_auc": 0.5,
+      "test_pr_auc": 0.459,
+      "test_brier_score": 0.459,
+      "confusion_matrix": [
+        [
+          33,
+          0
+        ],
+        [
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "task": "P001_Cardiovascular",
+      "model": "Logistic Regression (L2)",
+      "cv_acc_mean": 0.8264,
+      "cv_acc_std": 0.0172,
+      "cv_auc_mean": 0.896,
+      "test_accuracy": 0.8689,
+      "test_balanced_accuracy": 0.8734,
+      "test_precision": 0.8125,
+      "test_recall": 0.9286,
+      "test_f1_macro": 0.8688,
+      "test_roc_auc": 0.9513,
+      "test_pr_auc": 0.9259,
+      "test_brier_score": 0.0896,
+      "confusion_matrix": [
+        [
+          27,
+          6
+        ],
+        [
+          2,
+          26
+        ]
+      ]
+    },
+    {
+      "task": "P001_Cardiovascular",
+      "model": "Random Forest",
+      "cv_acc_mean": 0.818,
+      "cv_acc_std": 0.0171,
+      "cv_auc_mean": 0.8803,
+      "test_accuracy": 0.9016,
+      "test_balanced_accuracy": 0.9037,
+      "test_precision": 0.8667,
+      "test_recall": 0.9286,
+      "test_f1_macro": 0.9014,
+      "test_roc_auc": 0.9524,
+      "test_pr_auc": 0.9229,
+      "test_brier_score": 0.1022,
+      "confusion_matrix": [
+        [
+          29,
+          4
+        ],
+        [
+          2,
+          26
+        ]
+      ]
+    },
+    {
+      "task": "P001_Cardiovascular",
+      "model": "HistGradientBoosting",
+      "cv_acc_mean": 0.7934,
+      "cv_acc_std": 0.0263,
+      "cv_auc_mean": 0.8662,
+      "test_accuracy": 0.8852,
+      "test_balanced_accuracy": 0.8912,
+      "test_precision": 0.8182,
+      "test_recall": 0.9643,
+      "test_f1_macro": 0.8852,
+      "test_roc_auc": 0.9545,
+      "test_pr_auc": 0.9512,
+      "test_brier_score": 0.0959,
+      "confusion_matrix": [
+        [
+          27,
+          6
+        ],
+        [
+          1,
+          27
+        ]
+      ]
+    },
+    {
+      "task": "P001_Cardiovascular",
+      "model": "Hybrid HistGradientBoosting + L2-Logistic Regression",
+      "cv_acc_mean": 0.8016,
+      "cv_acc_std": 0.0169,
+      "cv_auc_mean": 0.8833,
+      "test_accuracy": 0.9344,
+      "test_balanced_accuracy": 0.9367,
+      "test_precision": 0.9,
+      "test_recall": 0.9643,
+      "test_f1_macro": 0.9343,
+      "test_roc_auc": 0.9545,
+      "test_pr_auc": 0.9248,
+      "test_brier_score": 0.0801,
+      "confusion_matrix": [
+        [
+          30,
+          3
+        ],
+        [
+          1,
+          27
+        ]
+      ]
+    }
+  ]
+}
