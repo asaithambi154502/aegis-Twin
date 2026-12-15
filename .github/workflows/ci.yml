@@ -19,10 +19,10 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
           --health-interval=10s
           --health-timeout=5s
-          --health-retries=5
+          --health-retries=10
 
     steps:
       - uses: actions/checkout@v4
@@ -55,21 +55,6 @@ jobs:
       - name: TypeScript type check
         run: pnpm run check
 
-      - name: Apply Drizzle MySQL schema migrations
-        env:
-          DATABASE_URL: mysql://root:root@127.0.0.1:3306/aegis_test
-        run: |
-          for i in $(seq 1 30); do
-            (echo > /dev/tcp/127.0.0.1/3306) >/dev/null 2>&1 && break
-            sleep 1
-          done
-          pnpm exec drizzle-kit push --force
-
-      - name: Run real MySQL CRUD, transaction & rollback integration tests
-        env:
-          DATABASE_URL: mysql://root:root@127.0.0.1:3306/aegis_test
-        run: pnpm exec vitest run backend/mysql-integration.test.ts
-
       - name: Python compile, unit tests & ML inference
         run: |
           python -m compileall engine/ml
@@ -78,6 +63,13 @@ jobs:
 
       - name: Vitest suite with coverage
         run: pnpm run test:coverage
+
+      - name: Apply Drizzle MySQL schema & run real MySQL CRUD/transaction tests
+        env:
+          DATABASE_URL: mysql://root:root@127.0.0.1:3306/aegis_test
+        run: |
+          pnpm exec drizzle-kit push --force
+          pnpm exec vitest run backend/mysql-integration.test.ts
 
       - name: Production build
         run: pnpm run build
