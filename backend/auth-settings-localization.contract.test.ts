@@ -27,7 +27,10 @@ describe("AEGIS authentication, settings, and localization contracts", () => {
     const settings = read("client/src/pages/SettingsPage.tsx");
     expect(settings).toContain("localStorage.getItem(\"aegis-compact-mode\")");
     expect(settings).toContain("setLanguage(value as typeof language)");
-    expect(settings).toContain("toggleTheme?.()");
+    expect(settings).toContain("setThemePreference");
+    expect(settings).toContain("Dark Mode");
+    expect(settings).toContain("Light Mode");
+    expect(settings).toContain("System Default");
     expect(settings).toContain("onClick={logout}");
     expect(settings).toContain("End this clinical session");
     expect(settings).toContain("{t(\"settings\")}");
@@ -54,8 +57,10 @@ describe("AEGIS authentication, settings, and localization contracts", () => {
     expect(shell).toContain("useLocale");
     expect(shell).toContain("setLanguage");
     expect(shell).toContain("LANGUAGES.map");
-    expect(css).toContain("--background: oklch");
-    expect(css).toContain("--primary: oklch");
+    expect(shell).toContain("toggleTheme?.()");
+    expect(css).toContain("--background:");
+    expect(css).toContain("--primary:");
+    expect(css).toContain("html.light");
     expect(css).toContain("--shadow-clinical-value");
     expect(css).toContain(".hud");
   });

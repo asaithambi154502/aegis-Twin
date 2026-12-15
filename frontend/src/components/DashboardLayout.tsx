@@ -6,13 +6,14 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarInset, Si
 import { startLogin } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
 import { trpc } from "@/lib/trpc";
-import { AlertTriangle, Activity, Cpu, Brain, FlaskConical, BellRing, LayoutDashboard, LogOut, PanelLeft, Users, Shield, Settings, Languages, ClipboardList, RotateCcw } from "lucide-react";
+import { AlertTriangle, Activity, Cpu, Brain, FlaskConical, BellRing, LayoutDashboard, LogOut, PanelLeft, Users, Shield, Settings, Languages, ClipboardList, RotateCcw, Sun, Moon } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 import { usePatientContext } from "@/contexts/PatientContext";
 import { LANGUAGES, useLocale } from "@/contexts/LocaleContext";
+import { useTheme } from "@/contexts/ThemeContext";
 
 const menuItems = [
   { icon: Activity, key: "liveVitals", path: "/vitals" },
@@ -85,6 +86,7 @@ function DashboardLayoutContent({ children, setSidebarWidth }: DashboardLayoutCo
   const [location, setLocation] = useLocation();
   const { state, toggleSidebar } = useSidebar();
   const { t, language, setLanguage } = useLocale();
+  const { theme, toggleTheme } = useTheme();
   const isCollapsed = state === "collapsed";
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -271,19 +273,35 @@ function DashboardLayoutContent({ children, setSidebarWidth }: DashboardLayoutCo
         />
       </div>
 
-      <SidebarInset className="bg-[#090B0D]">
-        {isMobile && (
-          <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-[#D4AF37]/15 bg-[#090B0D]/95 px-3 backdrop-blur">
-            <div className="flex items-center gap-2">
-              <SidebarTrigger className="h-9 w-9 rounded-lg border border-[#D4AF37]/20 bg-[#171B20] text-[#D4AF37]" />
-              <span className="font-display text-sm font-semibold tracking-tight text-[#F5F5F0]">
-                {activeMenuItem ? t(activeMenuItem.key) : t("menu")}
-              </span>
-            </div>
-            <LanguageSelect language={language} setLanguage={setLanguage} t={t} compact />
+      <SidebarInset className="bg-background">
+        {/* Top Navigation Bar with Quick Theme Toggle (Desktop & Mobile) */}
+        <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur">
+          <div className="flex items-center gap-2.5">
+            {isMobile && (
+              <SidebarTrigger className="h-9 w-9 rounded-lg border border-border bg-card text-primary" />
+            )}
+            <span className="font-display text-sm font-semibold tracking-tight text-foreground">
+              {activeMenuItem ? t(activeMenuItem.key) : t("menu")}
+            </span>
+            <span className="hidden sm:inline-flex items-center rounded border border-border bg-card px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">
+              {currentPatient.patientId} · {currentPatient.name}
+            </span>
           </div>
-        )}
-        <main className="min-w-0 flex-1 bg-[#090B0D] p-4 sm:p-6 lg:p-8 text-[#F5F5F0]">
+
+          <div className="flex items-center gap-2">
+            {isMobile && <LanguageSelect language={language} setLanguage={setLanguage} t={t} compact />}
+            <button
+              type="button"
+              onClick={() => toggleTheme?.()}
+              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-primary transition-colors hover:bg-accent"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
+        </header>
+        <main className="min-w-0 flex-1 bg-background p-4 sm:p-6 lg:p-8 text-foreground">
           {children}
         </main>
       </SidebarInset>

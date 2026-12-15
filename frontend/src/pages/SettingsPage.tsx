@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   Check,
   Globe2,
+  Monitor,
   Moon,
   Palette,
   Sun,
@@ -47,7 +48,7 @@ const CLINICAL_PRESETS = [
 export default function SettingsPage() {
   const { user, logout } = useAuth();
   const { language, setLanguage, t } = useLocale();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, themePreference, setThemePreference } = useTheme();
   const [saved, setSaved] = useState(false);
   const [compact, setCompact] = useState(() => localStorage.getItem("aegis-compact-mode") === "true");
 
@@ -99,7 +100,7 @@ export default function SettingsPage() {
   const handleResetDefaults = () => {
     setLanguage("en" as typeof language);
     setCompact(false);
-    if (theme !== "dark") toggleTheme?.();
+    setThemePreference("dark");
     setDisplayName("Dr. Eleanor Vance (Clinical Lead)");
     localStorage.removeItem("aegis-settings-saved");
     toast.info("Workspace settings restored to calibrated enterprise defaults.");
@@ -310,28 +311,28 @@ export default function SettingsPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-5">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <button
                     type="button"
                     onClick={() => {
-                      if (theme !== "dark") toggleTheme?.();
-                      toast.success("Clinical Obsidian Gold theme active");
+                      setThemePreference("dark");
+                      toast.success("Dark Mode active");
                     }}
                     className={`flex items-center justify-between rounded-lg border p-3.5 text-left transition-all ${
-                      theme === "dark"
-                        ? "border-[#D4AF37] bg-[#20252B] text-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.15)] ring-1 ring-[#D4AF37]"
-                        : "border-[#D4AF37]/20 bg-[#111418] text-[#A7ADB4] hover:bg-[#171B20]"
+                      themePreference === "dark"
+                        ? "border-primary bg-accent text-primary ring-1 ring-primary"
+                        : "border-border bg-muted text-muted-foreground hover:bg-card"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Moon className="h-4 w-4 text-[#D4AF37]" />
+                      <Moon className="h-4 w-4" />
                       <div>
-                        <span className="text-xs font-bold block">Obsidian Gold</span>
-                        <span className="text-[10px] text-[#A88B42]">Calibrated Contrast</span>
+                        <span className="text-xs font-bold block">Dark Mode</span>
+                        <span className="text-[10px] opacity-80">Obsidian Gold</span>
                       </div>
                     </div>
-                    {theme === "dark" && (
-                      <span className="rounded bg-[#D4AF37]/20 px-1.5 py-0.5 text-[8px] font-bold text-[#E6C875]">
+                    {themePreference === "dark" && (
+                      <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[8px] font-bold">
                         ACTIVE
                       </span>
                     )}
@@ -340,24 +341,50 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      if (theme !== "light") toggleTheme?.();
-                      toast.info("Low-light review mode active");
+                      setThemePreference("light");
+                      toast.success("Light Mode active");
                     }}
                     className={`flex items-center justify-between rounded-lg border p-3.5 text-left transition-all ${
-                      theme === "light"
-                        ? "border-[#D4AF37] bg-[#20252B] text-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.15)] ring-1 ring-[#D4AF37]"
-                        : "border-[#D4AF37]/20 bg-[#111418] text-[#A7ADB4] hover:border-[#D4AF37]/40 hover:bg-[#171B20]"
+                      themePreference === "light"
+                        ? "border-primary bg-accent text-primary ring-1 ring-primary"
+                        : "border-border bg-muted text-muted-foreground hover:bg-card"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <Sun className="h-4 w-4 text-[#A88B42]" />
+                      <Sun className="h-4 w-4" />
                       <div>
-                        <span className="text-xs font-bold block">Low-light review</span>
-                        <span className="text-[10px] text-[#737C85]">High Ambient Lumens</span>
+                        <span className="text-xs font-bold block">Light Mode</span>
+                        <span className="text-[10px] opacity-80">Clinical Daylight</span>
                       </div>
                     </div>
-                    {theme === "light" && (
-                      <span className="rounded bg-[#D4AF37]/20 px-1.5 py-0.5 text-[8px] font-bold text-[#E6C875]">
+                    {themePreference === "light" && (
+                      <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[8px] font-bold">
+                        ACTIVE
+                      </span>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setThemePreference("system");
+                      toast.info(`System Default (${theme} resolved)`);
+                    }}
+                    className={`flex items-center justify-between rounded-lg border p-3.5 text-left transition-all ${
+                      themePreference === "system"
+                        ? "border-primary bg-accent text-primary ring-1 ring-primary"
+                        : "border-border bg-muted text-muted-foreground hover:bg-card"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Monitor className="h-4 w-4" />
+                      <div>
+                        <span className="text-xs font-bold block">System Default</span>
+                        <span className="text-[10px] opacity-80">Follows OS ({theme})</span>
+                      </div>
+                    </div>
+                    {themePreference === "system" && (
+                      <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[8px] font-bold">
                         ACTIVE
                       </span>
                     )}

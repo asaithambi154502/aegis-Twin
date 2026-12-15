@@ -53,9 +53,9 @@
   --shadow-clinical: var(--shadow-clinical-value);
 }
 
-:root {
+:root,
+html.dark {
   --radius: 0.5rem;
-  /* Enterprise Black and Gold Palette (calibrated with --background: oklch and --primary: oklch) */
   --background: #090B0D;
   --foreground: #F5F5F0;
   --card: #171B20;
@@ -77,7 +77,6 @@
   --ring: #D4AF37;
   --panel: #171B20;
 
-  /* Sidebar Palette */
   --sidebar: #111418;
   --sidebar-foreground: #F5F5F0;
   --sidebar-primary: #D4AF37;
@@ -87,7 +86,6 @@
   --sidebar-border: rgba(212, 175, 55, 0.12);
   --sidebar-ring: #D4AF37;
 
-  /* Chart Accents (Gold & Clinical Signals) */
   --chart-1: #D4AF37;
   --chart-2: #E6C875;
   --chart-3: #22C55E;
@@ -95,6 +93,46 @@
   --chart-5: #EF4444;
 
   --shadow-clinical-value: 0 10px 30px -15px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(212, 175, 55, 0.08);
+}
+
+html.light {
+  --background: #F4F7FB;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #0284C7;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E2E8F0;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
+  --accent: #E0F2FE;
+  --accent-foreground: #0369A1;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(15, 23, 42, 0.12);
+  --input: #FFFFFF;
+  --ring: #0284C7;
+  --panel: #FFFFFF;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #0284C7;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F5F9;
+  --sidebar-accent-foreground: #0369A1;
+  --sidebar-border: rgba(15, 23, 42, 0.10);
+  --sidebar-ring: #0284C7;
+
+  --chart-1: #0284C7;
+  --chart-2: #0D9488;
+  --chart-3: #16A34A;
+  --chart-4: #D97706;
+  --chart-5: #DC2626;
+
+  --shadow-clinical-value: 0 4px 20px -4px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
 @layer base {
@@ -113,6 +151,12 @@
       radial-gradient(ellipse at 50% -20%, rgba(212, 175, 55, 0.05), transparent 70%),
       linear-gradient(180deg, #090B0D 0%, #111418 100%);
     min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html.light body {
+    background-image:
+      radial-gradient(ellipse at 50% -20%, rgba(2, 132, 199, 0.06), transparent 70%),
+      linear-gradient(180deg, #F4F7FB 0%, #EDF2F7 100%);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -128,6 +172,10 @@
   ::selection {
     background: rgba(212, 175, 55, 0.35);
     color: #F5F5F0;
+  }
+  html.light ::selection {
+    background: rgba(2, 132, 199, 0.22);
+    color: #0F172A;
   }
 }
 
@@ -153,13 +201,24 @@
     backdrop-filter: blur(14px);
     box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.06);
   }
+  html.light .hud {
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: #FFFFFF;
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  }
 
   .gold-border {
     border: 1px solid rgba(212, 175, 55, 0.28);
   }
+  html.light .gold-border {
+    border: 1px solid rgba(2, 132, 199, 0.25);
+  }
 
   .gold-glow {
     box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+  }
+  html.light .gold-glow {
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.16);
   }
 
   /* Status Colors */
@@ -168,17 +227,32 @@
     border-color: rgba(34, 197, 94, 0.3);
     background-color: rgba(34, 197, 94, 0.08);
   }
+  html.light .status-normal {
+    color: #15803D;
+    border-color: rgba(21, 128, 61, 0.3);
+    background-color: rgba(22, 163, 74, 0.10);
+  }
 
   .status-warning {
     color: #F59E0B;
     border-color: rgba(245, 158, 11, 0.3);
     background-color: rgba(245, 158, 11, 0.08);
   }
+  html.light .status-warning {
+    color: #B45309;
+    border-color: rgba(180, 83, 9, 0.3);
+    background-color: rgba(245, 158, 11, 0.12);
+  }
 
   .status-critical {
     color: #EF4444;
     border-color: rgba(239, 68, 68, 0.3);
     background-color: rgba(239, 68, 68, 0.08);
+  }
+  html.light .status-critical {
+    color: #B91C1C;
+    border-color: rgba(185, 28, 28, 0.3);
+    background-color: rgba(239, 68, 68, 0.10);
   }
 
   .status-unavailable {
@@ -204,11 +278,103 @@
   .custom-scrollbar::-webkit-scrollbar-track {
     background: #111418;
   }
+  html.light .custom-scrollbar::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
   .custom-scrollbar::-webkit-scrollbar-thumb {
     background: rgba(212, 175, 55, 0.25);
     border-radius: 3px;
   }
+  html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(2, 132, 199, 0.25);
+  }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(212, 175, 55, 0.45);
   }
+  html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(2, 132, 199, 0.45);
+  }
+}
+
+/* ============================================================================
+   LIGHT MODE COMPATIBILITY LAYER
+   Ensures all AEGIS pages, tables, forms, modals, and Recharts SVGs switch
+   cleanly to high-contrast clinical Light Mode while keeping Dark Mode exact.
+   (The 3D WebGL viewport `.aegis-3d-stage` stays dark for crisp organ glow.)
+   ============================================================================ */
+html.light [class*="bg-[#090B0D]"]:not(.aegis-3d-stage),
+html.light [class*="bg-[#090D16]"]:not(.aegis-3d-stage) {
+  background-color: #F4F7FB !important;
+}
+html.light [class*="bg-[#111418]"]:not(.aegis-3d-stage) {
+  background-color: #F8FAFC !important;
+}
+html.light [class*="bg-[#171B20]"]:not(.aegis-3d-stage),
+html.light [class*="bg-[#0F1624]"]:not(.aegis-3d-stage) {
+  background-color: #FFFFFF !important;
+}
+html.light [class*="bg-[#20252B]"]:not(.aegis-3d-stage) {
+  background-color: #E2E8F0 !important;
+}
+html.light [class*="bg-slate-900"]:not(.aegis-3d-stage *),
+html.light [class*="bg-slate-950"]:not(.aegis-3d-stage *) {
+  background-color: #F1F5F9 !important;
+}
+html.light [class*="bg-slate-800"]:not(.aegis-3d-stage *) {
+  background-color: #E2E8F0 !important;
+}
+
+/* High-contrast light mode typography */
+html.light [class*="text-[#F5F5F0]"]:not(.aegis-3d-stage *),
+html.light [class*="text-slate-100"]:not(.aegis-3d-stage *),
+html.light [class*="text-slate-200"]:not(.aegis-3d-stage *),
+html.light [class*="text-white"]:not(.aegis-3d-stage *):not([class*="bg-cyan-500"]):not([class*="bg-sky-600"]):not([class*="bg-emerald-600"]):not([class*="bg-red-600"]) {
+  color: #0F172A !important;
+}
+html.light [class*="text-[#A7ADB4]"]:not(.aegis-3d-stage *),
+html.light [class*="text-slate-300"]:not(.aegis-3d-stage *),
+html.light [class*="text-slate-400"]:not(.aegis-3d-stage *) {
+  color: #475569 !important;
+}
+html.light [class*="text-[#737C85]"]:not(.aegis-3d-stage *),
+html.light [class*="text-slate-500"]:not(.aegis-3d-stage *) {
+  color: #64748B !important;
+}
+html.light [class*="text-[#D4AF37]"]:not(.aegis-3d-stage *),
+html.light [class*="text-[#E6C875]"]:not(.aegis-3d-stage *),
+html.light [class*="text-[#A88B42]"]:not(.aegis-3d-stage *),
+html.light [class*="text-cyan-300"]:not(.aegis-3d-stage *),
+html.light [class*="text-cyan-400"]:not(.aegis-3d-stage *) {
+  color: #0369A1 !important;
+}
+html.light [class*="text-emerald-300"]:not(.aegis-3d-stage *),
+html.light [class*="text-emerald-400"]:not(.aegis-3d-stage *) {
+  color: #15803D !important;
+}
+html.light [class*="text-amber-300"]:not(.aegis-3d-stage *),
+html.light [class*="text-amber-400"]:not(.aegis-3d-stage *) {
+  color: #B45309 !important;
+}
+
+/* Light mode borders */
+html.light [class*="border-[#D4AF37]"]:not(.aegis-3d-stage *),
+html.light [class*="border-slate-800"]:not(.aegis-3d-stage *),
+html.light [class*="border-slate-700"]:not(.aegis-3d-stage *) {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Recharts readable gridlines, axes & tooltips in Light Mode */
+html.light .recharts-cartesian-grid line {
+  stroke: rgba(15, 23, 42, 0.12) !important;
+}
+html.light .recharts-cartesian-axis-tick-value,
+html.light .recharts-legend-item-text {
+  fill: #334155 !important;
+  color: #334155 !important;
+}
+html.light .recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12) !important;
 }
