@@ -58,7 +58,12 @@ jobs:
       - name: Apply Drizzle MySQL schema migrations
         env:
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/aegis_test
-        run: pnpm run db:push
+        run: |
+          for i in $(seq 1 30); do
+            (echo > /dev/tcp/127.0.0.1/3306) >/dev/null 2>&1 && break
+            sleep 1
+          done
+          pnpm exec drizzle-kit migrate || pnpm exec drizzle-kit push --force
 
       - name: Run real MySQL CRUD, transaction & rollback integration tests
         env:
